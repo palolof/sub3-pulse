@@ -182,7 +182,7 @@
   <div class="app">
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SYNC • 01. 12. 2026 21:12</div>
+        <div class="eyebrow" id="dateLabel">SYNC • 01. 12. 2026 21:20</div>
         <h1>Sub-3 Pulse</h1>
       </div>
       <div class="top-actions">
@@ -437,7 +437,7 @@
         fatLabel: 'Tuky',
         aiHeader: 'AI Odhad jedla (Gemini Vision)',
         aiSub: 'Odfoť jedlo alebo popíš gramáž. Gemini predvyplní makrá, ktoré môžeš pred uložením upraviť.',
-        aiPlaceholder: 'Napr. 180 g biely grécky jogurt 3,5 %, 50 g čučoriedok...',
+        aiPlaceholder: 'Napr. 100 g Alpengut bezlaktózové mlieko, 180 g biely grécky jogurt...',
         photoBtn: '📷 Fotka / Galéria',
         estimateBtn: '✨ Odhadnúť s Gemini',
         entryHeader: 'Zápis jedla (Upraviť & Uložiť)',
@@ -503,7 +503,7 @@
         fatLabel: 'Fett',
         aiHeader: 'KI-Mahlzeitenschätzer (Gemini Vision)',
         aiSub: 'Foto aufnehmen oder Gewicht beschreiben. Gemini füllt Makros vor, die du vor dem Speichern anpassen kannst.',
-        aiPlaceholder: 'Z. B. 180 g griechischer Joghurt 3,5 %, 50 g Heidelbeeren...',
+        aiPlaceholder: 'Z. B. 100 g Alpengut laktosefreie Milch, 180 g griechischer Joghurt...',
         photoBtn: '📷 Foto / Galerie',
         estimateBtn: '✨ Mit Gemini schätzen',
         entryHeader: 'Mahlzeit erfassen (Bearbeiten & Speichern)',
@@ -569,7 +569,7 @@
         fatLabel: 'Fat',
         aiHeader: 'AI Nutrition Estimator (Gemini Vision)',
         aiSub: 'Snap a meal photo or describe portion weights. Gemini pre-fills macros you can edit before saving.',
-        aiPlaceholder: 'E.g. 180 g Greek yogurt 3.5%, 50 g blueberries...',
+        aiPlaceholder: 'E.g. 100 g Alpengut lactose-free milk, 180 g Greek yogurt...',
         photoBtn: '📷 Photo / Gallery',
         estimateBtn: '✨ Estimate with Gemini',
         entryHeader: 'Meal Entry (Edit & Save)',
@@ -667,7 +667,26 @@
       return `${dd}. ${mm}. ${yyyy} ${hh}:${min}`;
     }
 
-    // --- 3. LIVE STATE (2026-12-01) ---
+    // --- 3. LIVE STATE (2026-12-01 EXACT CLOSED TOTALS: 2712 kcal) ---
+    const DEFAULT_MEALS_2026_12_01 = [
+      { time: '07:30', name: 'Raňajky + káva + suplementy', kcal: 920, protein: 35.1, carbs: 111.4, fat: 33.6 },
+      { time: '16:15', name: 'Oatsnack Kirsch-Kokos (65 g)', kcal: 285, protein: 4.2, carbs: 39.5, fat: 11.5 },
+      { time: '18:35', name: 'BioTechUSA Iso Whey Zero / Protein Shake (30 g)', kcal: 115, protein: 24.0, carbs: 1.5, fat: 1.0 },
+      { time: '18:55', name: 'Lidl Jahodový Cheesecake v poháriku (~95 g)', kcal: 270, protein: 4.5, carbs: 28.0, fat: 15.0 },
+      { time: '19:10', name: 'Rizoto s krevetami, fazuľkami a hráškom (300 g) + Grana Padano (30 g)', kcal: 519, protein: 30.1, carbs: 54.7, fat: 18.0 },
+      { time: '19:20', name: 'Dupľa: Rizoto s fazuľkami a hráškom (137 g) + Grana Padano (15 g)', kcal: 246, protein: 11.1, carbs: 29.4, fat: 8.3 },
+      { time: '19:39', name: 'Lidl Skyr Natur (164 g) + čučoriedky (70 g) + Powidl slivkový lekvár (26 g)', kcal: 194, protein: 18.7, carbs: 29.3, fat: 0.6 },
+      { time: '19:53', name: 'Lidl Cottage Cheese (74 g) + Fladenbrot (35 g)', kcal: 163, protein: 11.1, carbs: 20.1, fat: 3.9 }
+    ];
+
+    const DEFAULT_ACTIVITIES = [
+      { date: '2026-12-01 17:24:00', type: 'VirtualRide', name: 'Elite Suito — Z1 Recovery Flush', distance: 18.32, duration: 47.9, avgHr: 121, tss: 17 },
+      { date: '2026-11-30 19:05:00', type: 'Hockey', name: 'Vienna Ice Hockey', distance: 10.12, duration: 70.9, avgHr: 165, tss: 102 },
+      { date: '2026-11-29 09:15:00', type: 'Run', name: 'Vienna Long Run (Prater)', distance: 18.08, duration: 96.4, avgHr: 144, tss: 78 },
+      { date: '2026-11-28 16:00:00', type: 'WeightTraining', name: 'McFit Gym – Upper Body & Core', distance: 0, duration: 90.2, avgHr: 93, tss: 19 },
+      { date: '2026-11-23 19:05:00', type: 'Hockey', name: 'Ice Hockey', distance: 0, duration: 78.0, avgHr: 164, tss: 108 }
+    ];
+
     const liveState = {
       date: '2026-12-01',
       lastSyncedAt: localStorage.getItem('vcm_last_sync_ts') || formatSyncTimestamp(new Date()),
@@ -687,23 +706,8 @@
       protein: 127.7,
       carbs: 332.5,
       fat: 90.9,
-      meals: [
-        { time: '07:30', name: 'Raňajky + káva + suplementy', kcal: 1320, protein: 52.2, carbs: 171.0, fat: 45.1 },
-        { time: '16:15', name: 'Oatsnack Kirsch-Kokos (65 g)', kcal: 285, protein: 4.2, carbs: 39.5, fat: 11.5 },
-        { time: '18:35', name: 'BioTechUSA Iso Whey Zero / Protein Shake (30 g)', kcal: 115, protein: 24.0, carbs: 1.5, fat: 1.0 },
-        { time: '18:55', name: 'Lidl Jahodový Cheesecake v poháriku (~95 g)', kcal: 270, protein: 4.5, carbs: 28.0, fat: 15.0 },
-        { time: '19:10', name: 'Rizoto s krevetami, fazuľkami a hráškom (300 g) + Grana Padano (30 g)', kcal: 519, protein: 30.1, carbs: 54.7, fat: 18.0 },
-        { time: '19:20', name: 'Dupľa: Rizoto s fazuľkami a hráškom (137 g) + Grana Padano (15 g)', kcal: 246, protein: 11.1, carbs: 29.4, fat: 8.3 },
-        { time: '19:39', name: 'Lidl Skyr Natur (164 g) + čučoriedky (70 g) + Powidl slivkový lekvár (26 g)', kcal: 194, protein: 18.7, carbs: 29.3, fat: 0.6 },
-        { time: '19:53', name: 'Lidl Cottage Cheese (74 g) + Fladenbrot (35 g)', kcal: 163, protein: 11.1, carbs: 20.1, fat: 3.9 }
-      ],
-      activities: [
-        { date: '2026-12-01 17:24:00', type: 'VirtualRide', name: 'Elite Suito — Z1 Recovery Flush', distance: 18.32, duration: 47.9, avgHr: 121, tss: 17 },
-        { date: '2026-11-30 19:05:00', type: 'Hockey', name: 'Vienna Ice Hockey', distance: 10.12, duration: 70.9, avgHr: 165, tss: 102 },
-        { date: '2026-11-29 09:15:00', type: 'Run', name: 'Vienna Long Run (Prater)', distance: 18.08, duration: 96.4, avgHr: 144, tss: 78 },
-        { date: '2026-11-28 16:00:00', type: 'WeightTraining', name: 'McFit Gym – Upper Body & Core', distance: 0, duration: 90.2, avgHr: 93, tss: 19 },
-        { date: '2026-11-23 19:05:00', type: 'Hockey', name: 'Ice Hockey', distance: 0, duration: 78.0, avgHr: 164, tss: 108 }
-      ]
+      meals: [...DEFAULT_MEALS_2026_12_01],
+      activities: [...DEFAULT_ACTIVITIES]
     };
 
     let currentMode = 'auto';
@@ -748,7 +752,6 @@
       const t = I18N[currentLang];
       applyTranslations();
 
-      // Header sync date + exact time (HH:MM)
       document.getElementById('dateLabel').textContent = `SYNC • ${liveState.lastSyncedAt}`;
 
       // KPIs (Today)
@@ -781,7 +784,7 @@
       document.getElementById('kpiFat').textContent = `${formatNum(liveState.fat)} g`;
       document.getElementById('carbsBar').style.width = `${Math.min(100, Math.round((liveState.carbs / 360) * 100))}%`;
 
-      // Days left to VCM 2027 (2027-04-18)
+      // Days left to VCM 2027
       const vcmDate = new Date('2027-04-18T09:00:00');
       const daysLeft = Math.max(0, Math.ceil((vcmDate - new Date()) / 86400000));
       const wksLeft = formatNum(daysLeft / 7, 1);
@@ -798,8 +801,8 @@
       const totalBadge = document.getElementById('loggedMealsTotalBadge');
       if (!listEl) return;
 
-      const sumKcal = liveState.meals.reduce((acc, m) => acc + cleanNum(m.kcal, 0), 0);
-      totalBadge.textContent = `${Math.round(sumKcal || liveState.intake).toLocaleString('sk-SK')} kcal`;
+      // Keep badge synced with Energy Balance Intake (2712 kcal)
+      totalBadge.textContent = `${Math.round(liveState.intake).toLocaleString('sk-SK')} kcal`;
 
       listEl.innerHTML = liveState.meals.map((m, idx) => `
         <div class="session-item">
@@ -920,7 +923,7 @@
     }
     slider.addEventListener('input', updatePace);
 
-    // --- 7. AI NUTRITION ESTIMATOR ---
+    // --- 7. AI NUTRITION ESTIMATOR (EXPANDED LOCAL FOOD DATABASE + GEMINI BACKEND) ---
     const aiPhotoInput = document.getElementById('aiMealPhoto');
     let selectedPhotoBase64 = null;
 
@@ -938,12 +941,65 @@
 
     function localQuickEstimate(text) {
       const q = text.toLowerCase();
-      const gMatch = q.match(/(\d+)\s*g/);
-      const grams = gMatch ? Number(gMatch[1]) : 150;
-      if (q.includes('skyr')) return { name: `Skyr Natur (${grams} g)`, kcal: Math.round(grams * 0.62), protein: +(grams * 0.11).toFixed(1), carbs: +(grams * 0.04).toFixed(1), fat: +(grams * 0.002).toFixed(1) };
-      if (q.includes('jogurt') || q.includes('yogurt')) return { name: `Greek / Biely jogurt (${grams} g)`, kcal: Math.round(grams * 0.72), protein: +(grams * 0.045).toFixed(1), carbs: +(grams * 0.065).toFixed(1), fat: +(grams * 0.032).toFixed(1) };
-      if (q.includes('cottage')) return { name: `Cottage Cheese (${grams} g)`, kcal: Math.round(grams * 0.97), protein: +(grams * 0.11).toFixed(1), carbs: +(grams * 0.03).toFixed(1), fat: +(grams * 0.045).toFixed(1) };
-      if (q.includes('kefir') || q.includes('kefír')) return { name: `Alpengut Kefir Natur (${grams} ml)`, kcal: Math.round(grams * 0.46), protein: +(grams * 0.034).toFixed(1), carbs: +(grams * 0.04).toFixed(1), fat: +(grams * 0.015).toFixed(1) };
+      const gMatch = q.match(/(\d+(?:[.,]\d+)?)\s*(g|ml|ks|x)/);
+      const qty = gMatch ? parseFloat(gMatch[1].replace(',', '.')) : 100;
+
+      // Alpengut / Lactose-free milk
+      if (q.includes('milk') || q.includes('mlieko') || q.includes('milch') || q.includes('lactofree') || q.includes('lacto free')) {
+        return {
+          name: `Alpengut Lactofree Mlieko (${qty} ml)`,
+          kcal: Math.round(qty * 0.47),
+          protein: +(qty * 0.034).toFixed(1),
+          carbs: +(qty * 0.048).toFixed(1),
+          fat: +(qty * 0.015).toFixed(1)
+        };
+      }
+      // Skyr
+      if (q.includes('skyr')) {
+        return { name: `Lidl Skyr Natur (${qty} g)`, kcal: Math.round(qty * 0.62), protein: +(qty * 0.11).toFixed(1), carbs: +(qty * 0.04).toFixed(1), fat: +(qty * 0.002).toFixed(1) };
+      }
+      // Yogurt / Jogurt
+      if (q.includes('jogurt') || q.includes('yogurt') || q.includes('milbona')) {
+        return { name: `Grécky / Biely jogurt (${qty} g)`, kcal: Math.round(qty * 0.72), protein: +(qty * 0.045).toFixed(1), carbs: +(qty * 0.065).toFixed(1), fat: +(qty * 0.032).toFixed(1) };
+      }
+      // Cottage cheese
+      if (q.includes('cottage')) {
+        return { name: `Lidl Cottage Cheese (${qty} g)`, kcal: Math.round(qty * 0.97), protein: +(qty * 0.11).toFixed(1), carbs: +(qty * 0.03).toFixed(1), fat: +(qty * 0.045).toFixed(1) };
+      }
+      // Kefir
+      if (q.includes('kefir') || q.includes('kefír')) {
+        return { name: `Alpengut Kefir Natur (${qty} ml)`, kcal: Math.round(qty * 0.46), protein: +(qty * 0.034).toFixed(1), carbs: +(qty * 0.04).toFixed(1), fat: +(qty * 0.015).toFixed(1) };
+      }
+      // Blueberries / Cucoriedky
+      if (q.includes('cucoriedk') || q.includes('čučoriedk') || q.includes('blueberr')) {
+        return { name: `Čučoriedky (${qty} g)`, kcal: Math.round(qty * 0.57), protein: +(qty * 0.007).toFixed(1), carbs: +(qty * 0.145).toFixed(1), fat: +(qty * 0.003).toFixed(1) };
+      }
+      // Banana
+      if (q.includes('banan') || q.includes('banán')) {
+        const g = qty <= 5 ? qty * 115 : qty;
+        return { name: `Banán (${g} g)`, kcal: Math.round(g * 0.89), protein: +(g * 0.011).toFixed(1), carbs: +(g * 0.228).toFixed(1), fat: +(g * 0.003).toFixed(1) };
+      }
+      // Eggs / Vajcia
+      if (q.includes('vajc') || q.includes('vajec') || q.includes('egg')) {
+        const count = qty <= 10 ? qty : Math.max(1, Math.round(qty / 60));
+        return { name: `Vajcia (${count} ks)`, kcal: count * 78, protein: +(count * 6.3).toFixed(1), carbs: +(count * 0.6).toFixed(1), fat: +(count * 5.3).toFixed(1) };
+      }
+      // Bread / Fladenbrot / Sauerteigbrot
+      if (q.includes('fladenbrot') || q.includes('chlieb') || q.includes('brot') || q.includes('pecivo')) {
+        return { name: `Pečivo / Chlieb (${qty} g)`, kcal: Math.round(qty * 2.55), protein: +(qty * 0.085).toFixed(1), carbs: +(qty * 0.50).toFixed(1), fat: +(qty * 0.015).toFixed(1) };
+      }
+      // Oats / Vlocky
+      if (q.includes('vlock') || q.includes('vločk') || q.includes('oat') || q.includes('hafer')) {
+        return { name: `Ovsené vločky (${qty} g)`, kcal: Math.round(qty * 3.70), protein: +(qty * 0.13).toFixed(1), carbs: +(qty * 0.60).toFixed(1), fat: +(qty * 0.07).toFixed(1) };
+      }
+      // Whey / Protein
+      if (q.includes('protein') || q.includes('whey')) {
+        return { name: `Iso Whey Protein (${qty} g)`, kcal: Math.round(qty * 3.83), protein: +(qty * 0.80).toFixed(1), carbs: +(qty * 0.05).toFixed(1), fat: +(qty * 0.033).toFixed(1) };
+      }
+      // Powidl / Jam / Lekvar
+      if (q.includes('powidl') || q.includes('lekvar') || q.includes('lekvár') || q.includes('jam')) {
+        return { name: `Powidl slivkový lekvár (${qty} g)`, kcal: Math.round(qty * 2.00), protein: +(qty * 0.007).toFixed(1), carbs: +(qty * 0.483).toFixed(1), fat: +(qty * 0.003).toFixed(1) };
+      }
       return null;
     }
 
@@ -988,10 +1044,10 @@
           document.getElementById('mealCarbsInput').value = fallback.carbs;
           document.getElementById('mealFatInput').value = fallback.fat;
           noteEl.style.color = '#34d399';
-          noteEl.textContent = '✓ Local estimate ready';
+          noteEl.textContent = '✓ Lokálny odhad pripravený';
         } else {
           noteEl.style.color = '#fbbf24';
-          noteEl.textContent = 'Fallback: zadaj gramáž (napr. "150 g jogurt")';
+          noteEl.textContent = 'Zadaj potravinu + gramáž (napr. "100 g mlieko", "150 g skyr")';
         }
       }
     });
@@ -1023,7 +1079,7 @@
       document.getElementById('aiStatusNote').textContent = '';
     });
 
-    // --- 8. LIVE SHEETS FETCH + TIMESTAMP ---
+    // --- 8. LIVE SHEETS FETCH + SMART MERGE (IGNORES BROKEN/STALE ACTIVITY ROWS) ---
     function applyLiveData(d, stampNow = false) {
       if (!d) return;
 
@@ -1083,7 +1139,8 @@
             avgHr: cleanNum(a.avgHr, 0),
             tss: cleanNum(a.tss, 0)
           }))
-          .filter(a => a.tss >= 0 && a.tss < 500);
+          // Reject stale/shifted rows that lack duration AND HR
+          .filter(a => a.tss >= 0 && a.tss < 500 && (a.duration > 0 || a.avgHr > 40));
 
         if (validActs.length > 0) {
           liveState.activities = validActs;
@@ -1110,7 +1167,7 @@
         const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        localStorage.setItem('vcm_live_cache_v3', JSON.stringify(data));
+        localStorage.setItem('vcm_live_cache_v4', JSON.stringify(data));
         applyLiveData(data, true);
         sourceText.textContent = 'Sheets Live • Secure';
       } catch (e) {
@@ -1120,7 +1177,7 @@
 
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem('vcm_live_cache_v3');
+    const cachedJson = localStorage.getItem('vcm_live_cache_v4');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson), false); } catch (e) { renderAll(); }
     } else {
@@ -1156,7 +1213,7 @@
     clearCredsBtn.addEventListener('click', () => {
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
-      localStorage.removeItem('vcm_live_cache_v3');
+      localStorage.removeItem('vcm_live_cache_v4');
       localStorage.removeItem('vcm_last_sync_ts');
       urlInput.value = '';
       keyInput.value = '';
