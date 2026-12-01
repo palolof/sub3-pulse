@@ -1,0 +1,19 @@
+{
+  "name": "Forma & Maratón — VCM 2027",
+  "short_name": "Forma & Maratón",
+  "description": "Osobný tréningový, regeneračný a nutričný dashboard pre VCM 2027",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e11",
+  "theme_color": "#0b0e11",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2310b981'/%3E%3Cpath d='M36 104h34l14-36 22 68 16-32h34' fill='none' stroke='%2307130e' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
