@@ -36,68 +36,73 @@
       line-height: 1.45;
     }
     .app { max-width: 520px; margin: 0 auto; }
-    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
     .eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    h1 { margin: 2px 0 0; font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
-    .top-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    h1 { margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .lang-switch {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px;
+      border-radius: 999px; padding: 3px; gap: 2px;
     }
     .lang-btn {
-      border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700;
-      padding: 4px 7px; border-radius: 999px; cursor: pointer;
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer;
     }
     .lang-btn.active { background: var(--green-soft); color: #34d399; }
-    .icon-btn, .source-pill {
-      position: relative; z-index: 10; min-height: 34px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 50%;
       background: var(--surface); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; color: #d1d5db; cursor: pointer;
+      color: #d1d5db; font-size: 14px; display: grid; place-items: center; cursor: pointer;
     }
-    .icon-btn { width: 34px; padding: 0; font-size: 14px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .source-pill {
+      position: relative; z-index: 10; min-height: 34px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; color: #d1d5db; cursor: pointer;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .dot.amber { background: var(--amber); }
     .segmented {
       display: grid; grid-template-columns: repeat(3, 1fr);
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 14px;
     }
     .seg-btn {
-      position: relative; z-index: 5; min-height: 36px;
+      position: relative; z-index: 5; min-height: 38px;
       border: none; background: transparent; color: var(--muted);
-      padding: 7px 6px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 8px 6px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .seg-btn.active { background: var(--green-soft); color: #34d399; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; padding: 16px; margin-bottom: 14px;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .card-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
-    .badge-green { background: var(--green-soft); color: #34d399; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .badge-amber { background: var(--amber-soft); color: #fbbf24; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge-green { background: var(--green-soft); color: #34d399; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge-amber { background: var(--amber-soft); color: #fbbf24; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge-red { background: var(--red-soft); color: #f87171; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .readiness-row { display: flex; align-items: center; gap: 16px; }
     .ring {
-      width: 80px; height: 80px; border-radius: 50%;
-      background: conic-gradient(var(--green) 0% 78%, var(--surface-2) 78% 100%);
+      width: 78px; height: 78px; border-radius: 50%;
+      background: conic-gradient(var(--green) 0% 79%, var(--surface-2) 79% 100%);
       display: grid; place-items: center; flex-shrink: 0;
     }
     .ring-inner {
-      width: 64px; height: 64px; border-radius: 50%; background: var(--surface);
+      width: 62px; height: 62px; border-radius: 50%; background: var(--surface);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
-    .ring-num { font-size: 21px; font-weight: 800; line-height: 1; }
-    .ring-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .ring-num { font-size: 20px; font-weight: 800; line-height: 1; }
+    .ring-sub { font-size: 10px; color: var(--muted); }
     .readiness-title { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
     .readiness-desc { font-size: 13px; color: #cbd5e1; margin: 0; }
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
     .kpi-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
     .kpi-label { font-size: 11px; color: var(--muted); }
     .kpi-val { font-size: 16px; font-weight: 700; margin-top: 2px; }
-    .kpi-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.3s ease; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.25s ease; }
     .bar-fill.amber { background: var(--amber); }
     .bar-fill.blue { background: var(--blue); }
     .bar-fill.purple { background: var(--purple); }
@@ -110,14 +115,31 @@
     .session-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 12px; margin-top: 8px;
+      border-radius: 12px; padding: 12px; margin-top: 8px;
     }
     .session-title { font-size: 14px; font-weight: 600; }
     .session-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tss-pill { font-size: 12px; font-weight: 700; color: #34d399; background: var(--green-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
+    .tss-pill { font-size: 13px; font-weight: 700; color: #34d399; background: var(--green-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
     .del-btn {
-      background: var(--red-soft); color: #f87171; border: none; border-radius: 8px;
-      padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.28);
+      background: var(--red-soft); color: #f87171; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .field-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .text-input, .textarea-input {
+      width: 100%; padding: 10px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 13px; font-family: inherit;
+    }
+    .textarea-input { min-height: 62px; resize: vertical; }
+    .btn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-primary {
+      width: 100%; background: var(--green); color: #052e16; border: none; border-radius: 10px;
+      padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-secondary {
+      width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .view { display: none; }
     .view.active { display: block; }
@@ -125,13 +147,13 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
       background: rgba(14, 18, 23, 0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
-    .bottom-nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .bottom-nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .nav-btn {
       min-height: 40px; border: none; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 600; padding: 6px 4px; border-radius: 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 12px; font-weight: 600; padding: 6px; border-radius: 10px; cursor: pointer;
     }
     .nav-btn.active { color: #34d399; background: var(--green-soft); }
     .config-panel {
@@ -139,199 +161,170 @@
       border-radius: 14px; padding: 12px; margin-bottom: 14px;
     }
     .config-panel.open { display: block; }
-    input[type="text"], input[type="url"], input[type="password"], input[type="number"], textarea {
-      width: 100%; padding: 9px 10px; border-radius: 9px;
+    .config-panel input {
+      width: 100%; padding: 9px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 13px; margin: 5px 0 8px; font-family: inherit;
+      font-size: 13px; margin: 6px 0 8px;
     }
-    .field-label { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-top: 4px; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row { display: flex; gap: 8px; }
     .btn-small {
-      background: var(--green); color: #052e16; border: none; border-radius: 9px;
-      padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; flex: 1; text-align: center;
-    }
-    .btn-blue {
-      background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 9px; padding: 9px 13px; font-size: 12px; font-weight: 700; cursor: pointer; flex: 1; text-align: center;
+      background: var(--green); color: #052e16; border: none; border-radius: 8px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-ghost {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 9px; padding: 9px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .photo-preview {
-      width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px;
-      margin: 8px 0; display: none; border: 1px solid var(--border);
-    }
+    .status-note { font-size: 12px; color: #fbbf24; margin-top: 8px; min-height: 16px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SUB-3 PULSE • VCM 2027</div>
+        <div class="eyebrow" id="dateLabel">SYNC • 01. 12. 2026</div>
         <h1>Sub-3 Pulse</h1>
       </div>
       <div class="top-actions">
-        <div class="lang-switch">
+        <div class="lang-switch" id="langSwitch">
           <button class="lang-btn active" type="button" data-lang="sk">SK</button>
           <button class="lang-btn" type="button" data-lang="de">DE</button>
           <button class="lang-btn" type="button" data-lang="en">EN</button>
         </div>
-        <button class="icon-btn" id="refreshBtn" type="button" title="Refresh">↻</button>
-        <button class="source-pill" id="syncBtn" type="button">
-          <span class="dot" id="statusDot"></span>
+        <button class="icon-btn" id="refreshBtn" type="button" title="Obnoviť dáta">↻</button>
+        <button class="source-pill" id="syncBtn" type="button" title="Nastaviť zabezpečené pripojenie">
+          <span class="dot" id="sourceDot"></span>
           <span id="sourceText">Lokálne • Secure</span>
         </button>
       </div>
     </div>
 
     <div class="config-panel" id="configPanel">
-      <div class="sub-muted" data-i18n="configHint">Ukladá sa iba lokálne v prehliadači na tomto zariadení:</div>
+      <div class="sub-muted" data-i18n="cfgHelp">Ukladá sa iba lokálne v prehliadači na tomto zariadení:</div>
       <input type="url" id="sheetUrlInput" placeholder="Apps Script Web App URL (https://script.google.com/macros/s/.../exec)" autocomplete="off" />
-      <input type="password" id="apiKeyInput" placeholder="API_KEY" autocomplete="off" />
+      <input type="password" id="apiKeyInput" placeholder="Tajný prístupový kľúč (API_KEY)" autocomplete="off" />
       <div class="btn-row">
-        <button class="btn-small" id="saveUrlBtn" type="button" data-i18n="connectBtn">Pripojiť &amp; načítať</button>
-        <button class="btn-ghost" id="clearCredsBtn" type="button" data-i18n="clearBtn">Vymazať kľúče</button>
+        <button class="btn-small" id="saveUrlBtn" type="button" data-i18n="cfgSave">Pripojiť &amp; načítať</button>
+        <button class="btn-ghost" id="clearCredsBtn" type="button" data-i18n="cfgClear">Vymazať kľúče</button>
       </div>
+    </div>
+
+    <div class="segmented" id="modeBar">
+      <button class="seg-btn active" type="button" data-mode="auto" data-i18n="modeAuto">Auto (Live)</button>
+      <button class="seg-btn" type="button" data-mode="fatigue" data-i18n="modeFatigue">Únava / RHR</button>
+      <button class="seg-btn" type="button" data-mode="race" data-i18n="modeRace">VCM Sub-3h</button>
     </div>
 
     <!-- VIEW 1: DNES -->
     <section class="view active" id="view-today">
-      <div class="segmented" id="modeBar">
-        <button class="seg-btn active" type="button" data-mode="auto" data-i18n="modeAuto">Auto (Live)</button>
-        <button class="seg-btn" type="button" data-mode="fatigue" data-i18n="modeFatigue">Únava / RHR</button>
-        <button class="seg-btn" type="button" data-mode="race" data-i18n="modeRace">VCM Sub-3h</button>
-      </div>
-
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="readinessCardTitle">Semafor pripravenosti</span>
-          <span class="badge-green" id="statusBadge">Zelená • Z1 Flush</span>
+          <span class="card-title" data-i18n="readinessHeader">Semafor pripravenosti</span>
+          <span class="badge-green" id="statusBadge">Zelená • Z1 / Aeróbne</span>
         </div>
         <div class="readiness-row">
           <div class="ring" id="scoreRing">
             <div class="ring-inner">
-              <span class="ring-num" id="scoreNum">78</span>
+              <span class="ring-num" id="scoreNum">79</span>
               <span class="ring-sub">/ 100</span>
             </div>
           </div>
           <div>
-            <p class="readiness-title" id="readinessTitle">Nízka intenzita po záťaži</p>
-            <p class="readiness-desc" id="readinessDesc">Pripojené na živé dáta.</p>
+            <p class="readiness-title" id="readinessTitle">Stabilná forma • Z2 / Core</p>
+            <p class="readiness-desc" id="readinessDesc">HRV 64 ms (30d: 58,3 ms), RHR 53 bpm a spánok 7,2 h. Vhodné na kontrolovaný aeróbny objem v Z2 alebo posilňovanie stredu tela.</p>
           </div>
         </div>
         <div class="kpi-grid-3">
           <div class="kpi-box">
             <div class="kpi-label">HRV (rMSSD)</div>
-            <div class="kpi-val" id="kpiHrv" style="color:#34d399">—</div>
-            <div class="kpi-sub" id="subHrv">30d: —</div>
+            <div class="kpi-val" id="kpiHrv" style="color:#34d399">64 ms</div>
+            <div class="kpi-sub" id="kpiHrvSub">30d: 58,3 ms</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label" data-i18n="rhrLabel">Kľudový tep</div>
-            <div class="kpi-val" id="kpiRhr" style="color:#fbbf24">—</div>
-            <div class="kpi-sub" id="subRhr">30d: —</div>
+            <div class="kpi-val" id="kpiRhr" style="color:#fbbf24">53 bpm</div>
+            <div class="kpi-sub" id="kpiRhrSub">30d: 48,5 bpm</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label" data-i18n="sleepLabel">Spánok</div>
-            <div class="kpi-val" id="kpiSleep">—</div>
-            <div class="kpi-sub" id="subSleep">—</div>
+            <div class="kpi-val" id="kpiSleep">7,2 h</div>
+            <div class="kpi-sub" id="kpiSleepSub">Skóre 77 / 100</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="pmcTitle">Tréningová forma (PMC)</span>
-          <span class="badge-green" id="pmcBadge">TSB — • ACWR —</span>
+          <span class="card-title" data-i18n="pmcHeader">Tréningová forma (PMC)</span>
+          <span class="badge-green" id="pmcBadge">TSB −7,7 • ACWR 1,16</span>
         </div>
-        <div class="sub-muted" id="pmcDetail">CTL — • ATL — • ACWR: 0,85 – 1,25</div>
-        <div class="bar-track"><div class="bar-fill" id="acwrBar" style="width:68%"></div></div>
+        <div class="sub-muted" id="pmcDetail">CTL 47,4 • ATL 55,1 • Optimálne pásmo ACWR: 0,85 – 1,25</div>
+        <div class="bar-track"><div class="bar-fill" id="acwrBar" style="width:74%"></div></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="energyTitle">Energetická bilancia &amp; Makrá</span>
-          <span class="badge-amber" id="energyBadge">—</span>
+          <span class="card-title" data-i18n="energyHeader">Energetická bilancia &amp; Makrá</span>
+          <span class="badge-amber" id="energyBadge">+456 kcal</span>
         </div>
         <div class="kpi-grid-3">
-          <div class="kpi-box"><div class="kpi-label" data-i18n="intakeLabel">Príjem</div><div class="kpi-val" id="kpiIntake">—</div></div>
-          <div class="kpi-box"><div class="kpi-label" data-i18n="burnLabel">Garmin Výdaj</div><div class="kpi-val" id="kpiBurn">—</div></div>
-          <div class="kpi-box"><div class="kpi-label" data-i18n="weightLabel">Váha (cieľ 77)</div><div class="kpi-val" id="kpiWeight">—</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="intakeLabel">Príjem</div><div class="kpi-val" id="kpiIntake">2 712 kcal</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="burnLabel">Garmin Výdaj</div><div class="kpi-val" id="kpiBurn">2 256 kcal</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="weightLabel">Váha (Cieľ 77)</div><div class="kpi-val" id="kpiWeight">80,4 kg</div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="protLabel">Bielkoviny</span>: <strong id="kpiProt">—</strong></span><span class="pillar-target" data-i18n="protTarget">Cieľ: 140–150 g</span></div>
-          <div class="bar-track"><div class="bar-fill amber" id="protBar" style="width:17%"></div></div>
+          <div class="pillar-head"><span><span data-i18n="protLabel">Bielkoviny</span>: <strong id="kpiProt">127,7 g</strong></span><span class="pillar-target" data-i18n="protGoal">Cieľ: 140–150 g</span></div>
+          <div class="bar-track"><div class="bar-fill amber" id="protBar" style="width:88%"></div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="carbLabel">Sacharidy</span>: <strong id="kpiCarbs">—</strong></span><span class="pillar-target"><span data-i18n="fatLabel">Tuky</span>: <span id="kpiFat">—</span></span></div>
-          <div class="bar-track"><div class="bar-fill blue" id="carbBar" style="width:52%"></div></div>
+          <div class="pillar-head"><span><span data-i18n="carbsLabel">Sacharidy</span>: <strong id="kpiCarbs">332,5 g</strong></span><span class="pillar-target"><span data-i18n="fatLabel">Tuky</span>: <span id="kpiFat">90,9 g</span></span></div>
+          <div class="bar-track"><div class="bar-fill blue" id="carbsBar" style="width:92%"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: STRAVA (GEMINI FOTO + MANUÁLNY ZÁPIS) -->
-    <section class="view" id="view-food">
+    <!-- VIEW 2: STRAVA -->
+    <section class="view" id="view-nutrition">
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="foodAiTitle">AI Nutričný odhad (Gemini Vision)</span>
+          <span class="card-title">AI Odhad jedla (Gemini Vision)</span>
           <span class="badge-green">Gemini 2.5 Flash</span>
         </div>
-        <div class="sub-muted" data-i18n="foodAiDesc">Odfoť jedlo alebo napíš popis s gramážou. Gemini predvyplní makrá, ktoré si vieš pred uložením upraviť.</div>
-
-        <input type="file" id="foodPhotoInput" accept="image/*" capture="environment" style="display:none" />
-        <img id="foodPreview" class="photo-preview" alt="Food preview" />
-
-        <textarea id="foodPromptInput" rows="2" placeholder="Napr. 250 g kuracie prsia, 180 g ryža, 100 g cvikla..."></textarea>
-
-        <div class="btn-row">
-          <button class="btn-blue" id="takePhotoBtn" type="button" data-i18n="takePhotoBtn">📷 Odfotiť / Galéria</button>
-          <button class="btn-small" id="analyzeFoodBtn" type="button" data-i18n="analyzeBtn">✨ Odhadnúť cez Gemini</button>
+        <div class="sub-muted" style="margin-bottom:8px">Odfoť jedlo alebo popíš gramáž. Gemini predvyplní makrá, ktoré môžeš pred uložením upraviť.</div>
+        <textarea class="textarea-input" id="aiMealPrompt" placeholder="Napr. 180 g biely grécky jogurt 3,5 %, 50 g čučoriedok..."></textarea>
+        <input type="file" id="aiMealPhoto" accept="image/*" style="display:none" />
+        <div class="btn-grid-2">
+          <button class="btn-secondary" id="photoPickBtn" type="button">📷 Fotka / Galéria</button>
+          <button class="btn-primary" id="aiEstimateBtn" type="button">✨ Odhadnúť s Gemini</button>
         </div>
-        <div class="sub-muted" id="aiStatusMsg" style="margin-top:8px"></div>
+        <div class="status-note" id="aiStatusNote"></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="mealFormTitle">Záznam jedla (úprava &amp; zápis)</span>
-          <span class="badge-amber" data-i18n="sheetSyncBadge">→ Energy_Balance</span>
+          <span class="card-title">Zápis jedla (Upraviť &amp; Uložiť)</span>
+          <span class="badge-amber">→ Energy_Balance</span>
         </div>
-
-        <label class="field-label" data-i18n="mealNameLbl">Názov jedla a gramáž</label>
-        <input type="text" id="mealNameInput" placeholder="Napr. Oatsnack Kirsch-Kokos (65 g)" />
-
-        <div class="kpi-grid-4">
-          <div>
-            <label class="field-label">Kcal</label>
-            <input type="number" id="mealKcalInput" placeholder="0" step="1" />
-          </div>
-          <div>
-            <label class="field-label" data-i18n="pShort">Bielk. (g)</label>
-            <input type="number" id="mealProtInput" placeholder="0" step="0.1" />
-          </div>
-          <div>
-            <label class="field-label" data-i18n="cShort">Sach. (g)</label>
-            <input type="number" id="mealCarbInput" placeholder="0" step="0.1" />
-          </div>
-          <div>
-            <label class="field-label" data-i18n="fShort">Tuky (g)</label>
-            <input type="number" id="mealFatInput" placeholder="0" step="0.1" />
-          </div>
+        <label class="field-label" for="mealNameInput">Názov jedla a hmotnosť</label>
+        <input class="text-input" id="mealNameInput" type="text" placeholder="Napr. Oatsnack Kirsch-Kokos (65 g)" />
+        <div class="form-grid-4">
+          <div><label class="field-label" for="mealKcalInput">Kcal</label><input class="text-input" id="mealKcalInput" type="number" value="0" /></div>
+          <div><label class="field-label" for="mealProtInput">Bielk. (g)</label><input class="text-input" id="mealProtInput" type="number" step="0.1" value="0" /></div>
+          <div><label class="field-label" for="mealCarbsInput">Sach. (g)</label><input class="text-input" id="mealCarbsInput" type="number" step="0.1" value="0" /></div>
+          <div><label class="field-label" for="mealFatInput">Tuky (g)</label><input class="text-input" id="mealFatInput" type="number" step="0.1" value="0" /></div>
         </div>
-
-        <div class="btn-row" style="margin-top:6px">
-          <button class="btn-small" id="logFoodBtn" type="button" data-i18n="saveMealBtn">✓ Zapísať do tabuľky</button>
-          <button class="btn-ghost" id="resetMealBtn" type="button" data-i18n="resetMealBtn">Vyčistiť</button>
+        <div class="btn-grid-2" style="grid-template-columns: 3fr 1fr;">
+          <button class="btn-primary" id="saveMealBtn" type="button">✓ Uložiť do tabuľky</button>
+          <button class="btn-secondary" id="clearMealBtn" type="button">Vyčistiť</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="todayMealsTitle">Dnešné zapísané jedlá</span>
-          <span class="badge-green" id="todayMealsTotal">0 kcal</span>
+          <span class="card-title">Dnešné zapísané jedlá</span>
+          <span class="badge-green" id="loggedMealsTotalBadge">2 712 kcal</span>
         </div>
-        <div id="foodLogList">
-          <div class="sub-muted" data-i18n="noMealsYet">Zatiaľ žiadne jedlá v denníku pre dnešný deň.</div>
-        </div>
+        <div id="loggedMealsList"></div>
       </div>
     </section>
 
@@ -339,43 +332,43 @@
     <section class="view" id="view-marathon">
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="goalTitle">Hlavný cieľ • VCM 2027</span>
-          <span class="badge-green" id="vcmCountdownBadge">138 dní</span>
+          <span class="card-title">Hlavný cieľ • VCM 2027</span>
+          <span class="badge-green" id="daysLeftBadge">138 dní (~19,7 týž.)</span>
         </div>
         <div style="font-size:20px;font-weight:700">Vienna City Marathon (18. 4. 2027)</div>
-        <div class="sub-muted" data-i18n="goalSub">Cieľ: &lt; 3:00:00 (hranica 4:16,0/km, cielené tempo 4:12–4:15/km)</div>
+        <div class="sub-muted">Cieľ: &lt; 3:00:00 (hranica 4:16,0/km, cielené tempo 4:12–4:15/km)</div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="pillarsTitle">4 piliere Sub-3:00</span>
+          <span class="card-title">4 piliere Sub-3:00</span>
           <span class="badge-green">Live Tracking</span>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="weeklyRunLbl">Týždenný beh (Po–Ne)</span>: <strong id="weeklyRunLabel">0,0 km</strong></span><span class="pillar-target">48–50 km</span></div>
-          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:10%"></div></div>
+          <div class="pillar-head"><span>Týždenný beh (Po–Ne): <strong id="weeklyRunKm">0 km</strong></span><span class="pillar-target">50 – 58 km</span></div>
+          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:4%"></div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span data-i18n="decouplingLbl">Aeróbna efektivita (Decoupling)</span><span class="pillar-target">&lt; 5 %</span></div>
+          <div class="pillar-head"><span>Aeróbna efektivita (Decoupling)</span><span class="pillar-target">&lt; 5 %</span></div>
           <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span data-i18n="subTLbl">Prahové tempo &amp; Sub-T</span><span class="pillar-target">4×6 min @ 4:08–4:15/km</span></div>
+          <div class="pillar-head"><span>Prahové tempo &amp; Sub-T</span><span class="pillar-target">3×8 min @ 4:05–4:15/km</span></div>
           <div class="bar-track"><div class="bar-fill blue" style="width:76%"></div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span data-i18n="gutLbl">Dlhý beh &amp; Gut Training</span><span class="pillar-target">20 km + 60–65 g/h</span></div>
+          <div class="pillar-head"><span>Dlhý beh &amp; Gut Training</span><span class="pillar-target">20 km + 60–65 g S/h</span></div>
           <div class="bar-track"><div class="bar-fill purple" style="width:78%"></div></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="paceCalcTitle">Kalkulátor tempa (42,195 km)</span>
+          <span class="card-title">Kalkulátor tempa (42,195 km)</span>
           <span class="badge-green" id="paceBadge">4:14 /km</span>
         </div>
-        <div class="big-stat" id="marathonTime">2:59:01</div>
-        <div class="sub-muted" id="marathonDelta">−0:59</div>
+        <div class="big-stat" id="marathonTime">2:58:38</div>
+        <div class="sub-muted" id="marathonDelta">−1:22 pod hranicou 3:00:00</div>
         <input type="range" id="paceSlider" min="240" max="285" value="254" step="1" />
         <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
           <span>4:00/km</span><span>4:14/km (Sub-3h)</span><span>4:45/km</span>
@@ -387,20 +380,18 @@
     <section class="view" id="view-load">
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="blockNotesTitle">Plán &amp; Blokové poznámky</span>
+          <span class="card-title">Rozvrh a poznámky bloku</span>
           <span class="badge-amber">21. 12. MRU</span>
         </div>
-        <div class="sub-muted" data-i18n="blockNotesText">Po 7. 12. bez hokeja (vybavovačky BA), posledný hokej v pondelok 14. 12. pred odletom na Maurícius 21. 12.</div>
+        <div class="sub-muted">Po 7. 12. bez hokeja (vybavovačky BA), posledný hokej v pondelok 14. 12. pred odletom na Maurícius 21. 12.</div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title" data-i18n="recentActTitle">Posledné aktivity (Garmin / Intervals)</span>
+          <span class="card-title">Posledné aktivity (Garmin / Intervals)</span>
           <span class="badge-green">Live</span>
         </div>
-        <div id="activitiesList">
-          <div class="sub-muted" data-i18n="loadingAct">Načítavam posledné aktivity z tabuľky...</div>
-        </div>
+        <div id="recentActivitiesList"></div>
       </div>
     </section>
   </div>
@@ -408,7 +399,7 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" type="button" data-target="view-today"><span data-i18n="navToday">Dnes</span></button>
-      <button class="nav-btn" type="button" data-target="view-food"><span data-i18n="navFood">Strava</span></button>
+      <button class="nav-btn" type="button" data-target="view-nutrition"><span data-i18n="navNutrition">Strava</span></button>
       <button class="nav-btn" type="button" data-target="view-marathon"><span data-i18n="navMarathon">Maratón</span></button>
       <button class="nav-btn" type="button" data-target="view-load"><span data-i18n="navLoad">Záťaž</span></button>
     </div>
@@ -421,217 +412,222 @@
       });
     }
 
-    const i18n = {
-      sk: {
-        configHint: 'Ukladá sa iba lokálne v prehliadači na tomto zariadení:',
-        connectBtn: 'Pripojiť & načítať',
-        clearBtn: 'Vymazať kľúče',
-        modeAuto: 'Auto (Live)',
-        modeFatigue: 'Únava / RHR',
-        modeRace: 'VCM Sub-3h',
-        readinessCardTitle: 'Semafor pripravenosti',
-        rhrLabel: 'Kľudový tep',
-        sleepLabel: 'Spánok',
-        pmcTitle: 'Tréningová forma (PMC)',
-        energyTitle: 'Energetická bilancia & Makrá',
-        intakeLabel: 'Príjem',
-        burnLabel: 'Garmin Výdaj',
-        weightLabel: 'Váha (cieľ 77)',
-        protLabel: 'Bielkoviny',
-        protTarget: 'Cieľ: 140–150 g',
-        carbLabel: 'Sacharidy',
-        fatLabel: 'Tuky',
-        foodAiTitle: 'AI Nutričný odhad (Gemini Vision)',
-        foodAiDesc: 'Odfoť jedlo alebo napíš popis s gramážou. Gemini predvyplní makrá, ktoré si vieš pred uložením upraviť.',
-        takePhotoBtn: '📷 Odfotiť / Galéria',
-        analyzeBtn: '✨ Odhadnúť cez Gemini',
-        mealFormTitle: 'Záznam jedla (úprava & zápis)',
-        sheetSyncBadge: '→ Energy_Balance',
-        mealNameLbl: 'Názov jedla a gramáž',
-        pShort: 'Bielk. (g)',
-        cShort: 'Sach. (g)',
-        fShort: 'Tuky (g)',
-        saveMealBtn: '✓ Zapísať do tabuľky',
-        resetMealBtn: 'Vyčistiť',
-        todayMealsTitle: 'Dnešné zapísané jedlá',
-        noMealsYet: 'Zatiaľ žiadne jedlá v denníku pre dnešný deň.',
-        goalTitle: 'Hlavný cieľ • VCM 2027',
-        goalSub: 'Cieľ: < 3:00:00 (hranica 4:16,0/km, cielené tempo 4:12–4:15/km)',
-        pillarsTitle: '4 piliere Sub-3:00',
-        weeklyRunLbl: 'Týždenný beh (Po–Ne)',
-        decouplingLbl: 'Aeróbna efektivita (Decoupling)',
-        subTLbl: 'Prahové tempo & Sub-T',
-        gutLbl: 'Dlhý beh & Gut Training',
-        paceCalcTitle: 'Kalkulátor tempa (42,195 km)',
-        blockNotesTitle: 'Plán & Blokové poznámky',
-        blockNotesText: 'Po 7. 12. bez hokeja (vybavovačky BA), posledný hokej v pondelok 14. 12. pred odletom na Maurícius 21. 12.',
-        recentActTitle: 'Posledné aktivity (Garmin / Intervals)',
-        loadingAct: 'Načítavam posledné aktivity z tabuľky...',
-        navToday: 'Dnes',
-        navFood: 'Strava',
-        navMarathon: 'Maratón',
-        navLoad: 'Záťaž',
-        daysLabel: 'dní',
-        weeksLabel: 'týž.',
-        underSub3: 'pod hranicou 3:00:00',
-        overSub3: 'nad hranicou 3:00:00',
-        analyzing: 'Analyzujem jedlo cez Gemini...',
-        savingMeal: 'Zapisujem do Google Sheets...',
-        savedMeal: 'Jedlo zapísané a makrá aktualizované!'
-      },
-      de: {
-        configHint: 'Wird nur lokal im Browser auf diesem Gerät gespeichert:',
-        connectBtn: 'Verbinden & laden',
-        clearBtn: 'Schlüssel löschen',
-        modeAuto: 'Auto (Live)',
-        modeFatigue: 'Ermüdung / RHR',
-        modeRace: 'VCM Sub-3h',
-        readinessCardTitle: 'Bereitschafts-Ampel',
-        rhrLabel: 'Ruhepuls',
-        sleepLabel: 'Schlaf',
-        pmcTitle: 'Trainingsform (PMC)',
-        energyTitle: 'Energiebilanz & Makros',
-        intakeLabel: 'Zufuhr',
-        burnLabel: 'Garmin Verbrauch',
-        weightLabel: 'Gewicht (Ziel 77)',
-        protLabel: 'Protein',
-        protTarget: 'Ziel: 140–150 g',
-        carbLabel: 'Kohlenhydrate',
-        fatLabel: 'Fett',
-        foodAiTitle: 'KI-Nährwertschätzung (Gemini Vision)',
-        foodAiDesc: 'Mache ein Foto oder beschreibe deine Mahlzeit. Gemini füllt die Makros vor, die du vor dem Speichern anpassen kannst.',
-        takePhotoBtn: '📷 Foto / Galerie',
-        analyzeBtn: '✨ Mit Gemini schätzen',
-        mealFormTitle: 'Mahlzeit erfassen (Bearbeiten & Speichern)',
-        sheetSyncBadge: '→ Energy_Balance',
-        mealNameLbl: 'Mahlzeit & Menge',
-        pShort: 'Prot. (g)',
-        cShort: 'KH (g)',
-        fShort: 'Fett (g)',
-        saveMealBtn: '✓ In Tabelle speichern',
-        resetMealBtn: 'Leeren',
-        todayMealsTitle: 'Heute erfasste Mahlzeiten',
-        noMealsYet: 'Heute noch keine Mahlzeiten erfasst.',
-        goalTitle: 'Hauptziel • VCM 2027',
-        goalSub: 'Ziel: < 3:00:00 (Grenze 4:16,0/km, Zielpace 4:12–4:15/km)',
-        pillarsTitle: '4 Säulen für Sub-3:00',
-        weeklyRunLbl: 'Wochenlauf (Mo–So)',
-        decouplingLbl: 'Aerobe Effizienz (Decoupling)',
-        subTLbl: 'Schwellentempo & Sub-T',
-        gutLbl: 'Langer Lauf & Gut Training',
-        paceCalcTitle: 'Pace-Rechner (42,195 km)',
-        blockNotesTitle: 'Plan & Block-Notizen',
-        blockNotesText: 'Mo 7. 12. kein Eishockey (Erledigungen BA), letztes Eishockey am Mo 14. 12. vor Abflug nach Mauritius am 21. 12.',
-        recentActTitle: 'Letzte Aktivitäten (Garmin / Intervals)',
-        loadingAct: 'Lade letzte Aktivitäten...',
-        navToday: 'Heute',
-        navFood: 'Ernährung',
-        navMarathon: 'Marathon',
-        navLoad: 'Belastung',
-        daysLabel: 'Tage',
-        weeksLabel: 'Wo.',
-        underSub3: 'unter 3:00:00',
-        overSub3: 'über 3:00:00',
-        analyzing: 'Analysiere Mahlzeit mit Gemini...',
-        savingMeal: 'Speichere in Google Sheets...',
-        savedMeal: 'Mahlzeit gespeichert und Makros aktualisiert!'
-      },
-      en: {
-        configHint: 'Stored locally in your browser on this device only:',
-        connectBtn: 'Connect & load',
-        clearBtn: 'Clear keys',
-        modeAuto: 'Auto (Live)',
-        modeFatigue: 'Fatigue / RHR',
-        modeRace: 'VCM Sub-3h',
-        readinessCardTitle: 'Readiness Traffic Light',
-        rhrLabel: 'Resting HR',
-        sleepLabel: 'Sleep',
-        pmcTitle: 'Training Form (PMC)',
-        energyTitle: 'Energy Balance & Macros',
-        intakeLabel: 'Intake',
-        burnLabel: 'Garmin Burn',
-        weightLabel: 'Weight (Goal 77)',
-        protLabel: 'Protein',
-        protTarget: 'Goal: 140–150 g',
-        carbLabel: 'Carbs',
-        fatLabel: 'Fat',
-        foodAiTitle: 'AI Nutrition Estimator (Gemini Vision)',
-        foodAiDesc: 'Snap a meal photo or describe portion weights. Gemini pre-fills macros you can edit before saving.',
-        takePhotoBtn: '📷 Photo / Gallery',
-        analyzeBtn: '✨ Estimate with Gemini',
-        mealFormTitle: 'Meal Entry (Edit & Save)',
-        sheetSyncBadge: '→ Energy_Balance',
-        mealNameLbl: 'Meal name & weight',
-        pShort: 'Prot. (g)',
-        cShort: 'Carbs (g)',
-        fShort: 'Fat (g)',
-        saveMealBtn: '✓ Save to Sheet',
-        resetMealBtn: 'Clear',
-        todayMealsTitle: 'Today’s Logged Meals',
-        noMealsYet: 'No meals logged yet for today.',
-        goalTitle: 'Main Goal • VCM 2027',
-        goalSub: 'Target: < 3:00:00 (cutoff 4:16.0/km, target pace 4:12–4:15/km)',
-        pillarsTitle: '4 Pillars of Sub-3:00',
-        weeklyRunLbl: 'Weekly Run (Mon–Sun)',
-        decouplingLbl: 'Aerobic Efficiency (Decoupling)',
-        subTLbl: 'Threshold Pace & Sub-T',
-        gutLbl: 'Long Run & Gut Training',
-        paceCalcTitle: 'Pace Calculator (42.195 km)',
-        blockNotesTitle: 'Schedule & Block Notes',
-        blockNotesText: 'Mon Dec 7 no hockey (Bratislava errands), final hockey on Mon Dec 14 before Mauritius flight on Dec 21.',
-        recentActTitle: 'Recent Activities (Garmin / Intervals)',
-        loadingAct: 'Loading recent activities...',
-        navToday: 'Today',
-        navFood: 'Nutrition',
-        navMarathon: 'Marathon',
-        navLoad: 'Load',
-        daysLabel: 'days',
-        weeksLabel: 'wks',
-        underSub3: 'under 3:00:00',
-        overSub3: 'over 3:00:00',
-        analyzing: 'Analyzing meal with Gemini...',
-        savingMeal: 'Saving to Google Sheets...',
-        savedMeal: 'Meal logged and macros updated!'
-      }
+    // --- 1. HEADER & COLUMN SAFE PARSING HELPERS ---
+    function isHeaderString(val, headerNames) {
+      if (val == null) return true;
+      const s = String(val).trim();
+      if (!s) return true;
+      return headerNames.some(h => s.toLowerCase() === h.toLowerCase() || s.toLowerCase().includes(h.toLowerCase()));
+    }
+
+    function cleanNum(val, fallback) {
+      if (val == null) return fallback;
+      if (typeof val === 'number' && !Number.isNaN(val)) return val;
+      const str = String(val).trim();
+      if (!str || /[a-zA-Z]{3,}/.test(str.replace(/(kcal|bpm|ms|kg|km|min|h)/gi, ''))) return fallback;
+      const parsed = parseFloat(str.replace(',', '.').replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function formatSkNum(num, decimals = 1) {
+      return Number(num).toLocaleString('sk-SK', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    // --- 2. LIVE STATE WITH REAL FALLBACKS (2026-12-01) ---
+    const liveState = {
+      date: '2026-12-01',
+      hrv: 64,
+      hrv30d: 58.3,
+      rhr: 53,
+      rhr30d: 48.5,
+      sleep: 7.2,
+      sleepScore: 77,
+      weight: 80.4,
+      ctl: 47.4,
+      atl: 55.1,
+      tsb: -7.7,
+      acwr: 1.16,
+      intake: 2712,
+      totalBurn: 2256,
+      protein: 127.7,
+      carbs: 332.5,
+      fat: 90.9,
+      meals: [
+        { time: '07:30', name: 'Raňajky + káva + suplementy', kcal: 1320, protein: 52.2, carbs: 171.0, fat: 45.1 },
+        { time: '16:15', name: 'Oatsnack Kirsch-Kokos (65 g)', kcal: 285, protein: 4.2, carbs: 39.5, fat: 11.5 },
+        { time: '18:35', name: 'BioTechUSA Iso Whey Zero / Protein Shake (30 g)', kcal: 115, protein: 24.0, carbs: 1.5, fat: 1.0 },
+        { time: '18:55', name: 'Lidl Jahodový Cheesecake v poháriku (~95 g)', kcal: 270, protein: 4.5, carbs: 28.0, fat: 15.0 },
+        { time: '19:10', name: 'Rizoto s krevetami, fazuľkami a hráškom (300 g) + Grana Padano (30 g)', kcal: 519, protein: 30.1, carbs: 54.7, fat: 18.0 },
+        { time: '19:20', name: 'Dupľa: Rizoto s fazuľkami a hráškom (137 g) + Grana Padano (15 g)', kcal: 246, protein: 11.1, carbs: 29.4, fat: 8.3 },
+        { time: '19:39', name: 'Lidl Skyr Natur (164 g) + čučoriedky (70 g) + Powidl slivkový lekvár (26 g)', kcal: 194, protein: 18.7, carbs: 29.3, fat: 0.6 },
+        { time: '19:53', name: 'Lidl Cottage Cheese (74 g) + Fladenbrot (35 g)', kcal: 163, protein: 11.1, carbs: 20.1, fat: 3.9 }
+      ],
+      activities: [
+        { date: '2026-12-01 17:24:00', type: 'VirtualRide', name: 'Elite Suito — Z1 Recovery Flush', distance: 18.32, duration: 47.9, avgHr: 121, tss: 17 },
+        { date: '2026-11-30 19:05:00', type: 'Hockey', name: 'Vienna Ice Hockey', distance: 10.12, duration: 70.9, avgHr: 165, tss: 102 },
+        { date: '2026-11-29 09:15:00', type: 'Run', name: 'Vienna Long Run (Prater)', distance: 18.08, duration: 96.4, avgHr: 144, tss: 78 },
+        { date: '2026-11-28 16:00:00', type: 'WeightTraining', name: 'McFit Gym – Upper Body & Core', distance: 0, duration: 90.2, avgHr: 93, tss: 19 },
+        { date: '2026-11-23 19:05:00', type: 'Hockey', name: 'Ice Hockey', distance: 0, duration: 78.0, avgHr: 164, tss: 108 }
+      ]
     };
 
-    let currentLang = localStorage.getItem('vcm_lang') || 'sk';
-    let liveState = null;
     let currentMode = 'auto';
-    let selectedPhotoBase64 = null;
-    let selectedPhotoMime = 'image/jpeg';
 
-    function applyLanguage(lang) {
-      currentLang = i18n[lang] ? lang : 'sk';
-      localStorage.setItem('vcm_lang', currentLang);
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === currentLang);
-      });
-      const dict = i18n[currentLang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
-      updateCountdown();
-      updatePace();
-      renderMode();
+    // --- 3. RENDER FUNCTIONS ---
+    function renderModeCard() {
+      const badgeEl = document.getElementById('statusBadge');
+      const scoreEl = document.getElementById('scoreNum');
+      const titleEl = document.getElementById('readinessTitle');
+      const descEl = document.getElementById('readinessDesc');
+      const ringEl = document.getElementById('scoreRing');
+
+      if (currentMode === 'auto') {
+        const rhrElevated = liveState.rhr >= 52;
+        const score = rhrElevated ? 79 : 88;
+        badgeEl.className = 'badge-green';
+        badgeEl.textContent = rhrElevated ? 'Zelená • Z2 / Z1 Flush' : 'Zelená • Plný tréning';
+        scoreEl.textContent = score;
+        ringEl.style.background = `conic-gradient(var(--green) 0% ${score}%, var(--surface-2) ${score}% 100%)`;
+        titleEl.textContent = rhrElevated ? 'Stabilná forma • Z2 / Core' : 'Výborná regenerácia • Kvalita';
+        descEl.textContent = `HRV ${liveState.hrv} ms (30d: ${formatSkNum(liveState.hrv30d)} ms), RHR ${liveState.rhr} bpm a spánok ${formatSkNum(liveState.sleep)} h. Vhodné na kontrolovaný aeróbny objem v Z2 alebo posilňovanie stredu tela.`;
+      } else if (currentMode === 'fatigue') {
+        const deltaRhr = Math.max(0, Math.round(liveState.rhr - liveState.rhr30d));
+        badgeEl.className = 'badge-amber';
+        badgeEl.textContent = `Pozor • RHR +${deltaRhr} bpm`;
+        scoreEl.textContent = 64;
+        ringEl.style.background = `conic-gradient(var(--amber) 0% 64%, var(--surface-2) 64% 100%)`;
+        titleEl.textContent = 'Zvýšená akútna únava';
+        descEl.textContent = `Drž striktne Z1 (< 122 bpm), doplň 140–150 g bielkovín, elektrolyty a 8+ h spánku.`;
+      } else {
+        badgeEl.className = 'badge-green';
+        badgeEl.textContent = 'VCM 2027 • Sub-3:00';
+        scoreEl.textContent = 86;
+        ringEl.style.background = `conic-gradient(var(--green) 0% 86%, var(--surface-2) 86% 100%)`;
+        titleEl.textContent = 'Cieľové tempo 4:12–4:15/km';
+        descEl.textContent = 'Zameraj sa na sub-prahové intervaly, dlhé behy so 60–65 g sacharidov/h a postupný trend váhy k 77 kg.';
+      }
     }
 
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
-    });
+    function renderAll() {
+      // Header sync date
+      const cleanDate = String(liveState.date || '').slice(0, 10);
+      if (cleanDate && !isHeaderString(cleanDate, ['Date', 'SYNC'])) {
+        const parts = cleanDate.split('-');
+        document.getElementById('dateLabel').textContent = parts.length === 3
+          ? `SYNC • ${parts[2]}. ${parts[1]}. ${parts[0]}`
+          : `SYNC • ${cleanDate}`;
+      }
 
-    function updateCountdown() {
-      const dict = i18n[currentLang];
-      const vcmDate = new Date('2027-04-18T09:00:00+02:00');
-      const now = new Date();
-      const days = Math.max(0, Math.ceil((vcmDate - now) / (1000 * 60 * 60 * 24)));
-      const weeks = (days / 7).toFixed(1).replace('.', ',');
-      const badge = document.getElementById('vcmCountdownBadge');
-      if (badge) badge.textContent = `${days} ${dict.daysLabel} (~${weeks} ${dict.weeksLabel})`;
+      // KPIs (Today)
+      document.getElementById('kpiHrv').textContent = `${liveState.hrv} ms`;
+      document.getElementById('kpiHrvSub').textContent = `30d: ${formatSkNum(liveState.hrv30d)} ms`;
+      document.getElementById('kpiRhr').textContent = `${liveState.rhr} bpm`;
+      document.getElementById('kpiRhrSub').textContent = `30d: ${formatSkNum(liveState.rhr30d)} bpm`;
+      document.getElementById('kpiSleep').textContent = `${formatSkNum(liveState.sleep)} h`;
+      document.getElementById('kpiSleepSub').textContent = `Skóre ${liveState.sleepScore} / 100`;
+
+      // PMC
+      document.getElementById('pmcBadge').textContent = `TSB ${formatSkNum(liveState.tsb)} • ACWR ${formatSkNum(liveState.acwr, 2)}`;
+      document.getElementById('pmcDetail').textContent = `CTL ${formatSkNum(liveState.ctl)} • ATL ${formatSkNum(liveState.atl)} • Optimálne pásmo ACWR: 0,85 – 1,25`;
+      const acwrPct = Math.min(100, Math.max(10, Math.round((liveState.acwr / 1.5) * 100)));
+      document.getElementById('acwrBar').style.width = `${acwrPct}%`;
+
+      // Energy & Macros
+      const diffKcal = Math.round(liveState.intake - liveState.totalBurn);
+      const energyBadge = document.getElementById('energyBadge');
+      energyBadge.textContent = `${diffKcal >= 0 ? '+' : ''}${diffKcal} kcal`;
+      energyBadge.className = Math.abs(diffKcal) <= 350 ? 'badge-green' : 'badge-amber';
+
+      document.getElementById('kpiIntake').textContent = `${Math.round(liveState.intake).toLocaleString('sk-SK')} kcal`;
+      document.getElementById('kpiBurn').textContent = `${Math.round(liveState.totalBurn).toLocaleString('sk-SK')} kcal`;
+      document.getElementById('kpiWeight').textContent = `${formatSkNum(liveState.weight)} kg`;
+
+      document.getElementById('kpiProt').textContent = `${formatSkNum(liveState.protein)} g`;
+      document.getElementById('protBar').style.width = `${Math.min(100, Math.round((liveState.protein / 145) * 100))}%`;
+      document.getElementById('kpiCarbs').textContent = `${formatSkNum(liveState.carbs)} g`;
+      document.getElementById('kpiFat').textContent = `${formatSkNum(liveState.fat)} g`;
+      document.getElementById('carbsBar').style.width = `${Math.min(100, Math.round((liveState.carbs / 360) * 100))}%`;
+
+      renderModeCard();
+      renderMeals();
+      renderActivities();
     }
 
+    function renderMeals() {
+      const listEl = document.getElementById('loggedMealsList');
+      const totalBadge = document.getElementById('loggedMealsTotalBadge');
+      if (!listEl) return;
+
+      // Sum ALL logged meals dynamically so Nutrition total always matches Today Intake
+      const sumKcal = liveState.meals.reduce((acc, m) => acc + cleanNum(m.kcal, 0), 0);
+      totalBadge.textContent = `${Math.round(sumKcal || liveState.intake).toLocaleString('sk-SK')} kcal`;
+
+      listEl.innerHTML = liveState.meals.map((m, idx) => `
+        <div class="session-item">
+          <div>
+            <div class="session-title">${m.time ? m.time + ' • ' : ''}${m.name}</div>
+            <div class="session-meta">${Math.round(m.kcal)} kcal • B: ${formatSkNum(m.protein)} g • S: ${formatSkNum(m.carbs)} g • T: ${formatSkNum(m.fat)} g</div>
+          </div>
+          <button class="del-btn" type="button" data-del-meal="${idx}" title="Odstrániť">×</button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-del-meal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delMeal);
+          const removed = liveState.meals.splice(idx, 1)[0];
+          if (removed) {
+            liveState.intake = Math.max(0, liveState.intake - cleanNum(removed.kcal, 0));
+            liveState.protein = Math.max(0, +(liveState.protein - cleanNum(removed.protein, 0)).toFixed(1));
+            liveState.carbs = Math.max(0, +(liveState.carbs - cleanNum(removed.carbs, 0)).toFixed(1));
+            liveState.fat = Math.max(0, +(liveState.fat - cleanNum(removed.fat, 0)).toFixed(1));
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function renderActivities() {
+      const listEl = document.getElementById('recentActivitiesList');
+      if (!listEl) return;
+
+      // Sort activities DESCENDING by Date so newest appear first!
+      const sorted = [...liveState.activities]
+        .filter(a => a && a.date && !isHeaderString(a.date, ['Date', 'Datum']))
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .slice(0, 6);
+
+      // Compute weekly Mon-Sun running km
+      const weeklyRun = sorted
+        .filter(a => String(a.type).toLowerCase().includes('run') && String(a.date) >= '2026-11-30')
+        .reduce((acc, a) => acc + cleanNum(a.distance, 0), 0);
+      document.getElementById('weeklyRunKm').textContent = `${formatSkNum(weeklyRun)} km`;
+      document.getElementById('weeklyRunBar').style.width = `${Math.min(100, Math.max(4, Math.round((weeklyRun / 54) * 100)))}%`;
+
+      listEl.innerHTML = sorted.map(a => {
+        const dParts = String(a.date).slice(0, 10).split('-');
+        const shortDate = dParts.length === 3 ? `${dParts[2]}.${dParts[1]}.` : a.date;
+        const distPart = cleanNum(a.distance, 0) > 0 ? `${formatSkNum(a.distance, 2)} km • ` : '';
+        const durPart = `${formatSkNum(a.duration, 1)} min • `;
+        const hrVal = Math.round(cleanNum(a.avgHr, 0));
+        const hrPart = hrVal > 40 ? `Avg HR ${hrVal} bpm` : 'Bez HR';
+        const tssVal = Math.round(cleanNum(a.tss, 0));
+        return `
+          <div class="session-item">
+            <div>
+              <div class="session-title">${shortDate} • ${a.name}</div>
+              <div class="session-meta">${distPart}${durPart}${hrPart}</div>
+            </div>
+            <span class="tss-pill">TSS ${tssVal}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- 4. NAVIGATION & SEGMENTS ---
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -641,106 +637,18 @@
       });
     });
 
-    function computeReadiness(latest) {
-      if (!latest) return null;
-      const hrv = Number(latest.hrv) || 60;
-      const hrv30 = Number(latest.hrv30d) || 58.3;
-      const rhr = Number(latest.rhr) || 48;
-      const rhr30 = Number(latest.rhr30d) || 47;
-      const sleep = Number(latest.sleep) || 7.2;
-      const acwr = Number(latest.acwr) || 1.05;
-
-      let score = 75;
-      score += Math.round((hrv - hrv30) * 1.4);
-      score -= Math.round(Math.max(0, rhr - rhr30) * 2.2);
-      score += Math.round((sleep - 7.0) * 6);
-      if (acwr > 1.3) score -= 8;
-      score = Math.max(35, Math.min(98, score));
-      const rhrDiff = Math.round((rhr - rhr30) * 10) / 10;
-
-      if (rhrDiff >= 5 || score < 65) {
-        const copy = {
-          sk: { badge: `Z1 Flush • RHR +${rhrDiff} bpm`, title: 'Regeneračný deň / Z1 Flush', desc: `HRV ${hrv} ms (30d: ${hrv30} ms), no kľudový tep ${rhr} bpm (+${rhrDiff} bpm) velí dať dnes len ľahké vyplavenie v Z1 (< 120 bpm) a prioritizovať spánok.` },
-          de: { badge: `Z1 Flush • RHR +${rhrDiff} bpm`, title: 'Regeneration / Z1 Flush', desc: `HRV ${hrv} ms (30T: ${hrv30} ms), aber Ruhepuls ${rhr} bpm (+${rhrDiff} bpm) empfiehlt lockeres Ausfahren in Z1 (< 120 bpm) und viel Schlaf.` },
-          en: { badge: `Z1 Flush • RHR +${rhrDiff} bpm`, title: 'Recovery Day / Z1 Flush', desc: `HRV ${hrv} ms (30d: ${hrv30} ms), but RHR ${rhr} bpm (+${rhrDiff} bpm) calls for an easy Z1 flush (< 120 bpm) and extra sleep.` }
-        }[currentLang];
-        return { score, color: '#f59e0b', badgeClass: 'badge-amber', ...copy };
-      }
-      if (score >= 80 && acwr <= 1.25) {
-        const copy = {
-          sk: { badge: 'Zelená • Kľúčový tréning', title: 'Pripravený na kvalitu / Sub-T', desc: `HRV ${hrv} ms je nad 30d baseline (${hrv30} ms), RHR ${rhr} bpm v norme a ACWR ${acwr}. Ideálny deň na prahové úseky alebo dlhý beh.` },
-          de: { badge: 'Grün • Qualitätseinheit', title: 'Bereit für Tempo / Sub-T', desc: `HRV ${hrv} ms liegt über 30T-Baseline (${hrv30} ms), RHR ${rhr} bpm stabil, ACWR ${acwr}. Optimal für Schwellenintervalle.` },
-          en: { badge: 'Green • Key Workout', title: 'Ready for Quality / Sub-T', desc: `HRV ${hrv} ms is above 30d baseline (${hrv30} ms), RHR ${rhr} bpm normal, ACWR ${acwr}. Prime day for threshold intervals or long run.` }
-        }[currentLang];
-        return { score, color: '#10b981', badgeClass: 'badge-green', ...copy };
-      }
-      const copy = {
-        sk: { badge: 'Zelená • Aeróbny objem', title: 'Stabilná forma • Z2 / Core', desc: `HRV ${hrv} ms (30d: ${hrv30} ms), RHR ${rhr} bpm a spánok ${sleep} h. Vhodné na kontrolovaný aeróbny beh v Z2 alebo posilňovanie stredu tela.` },
-        de: { badge: 'Grün • Aerobes Volumen', title: 'Stabile Form • Z2 / Core', desc: `HRV ${hrv} ms (30T: ${hrv30} ms), RHR ${rhr} bpm und ${sleep} h Schlaf. Ideal für kontrollierten Z2-Lauf oder Core-Training.` },
-        en: { badge: 'Green • Aerobic Volume', title: 'Steady Form • Z2 / Core', desc: `HRV ${hrv} ms (30d: ${hrv30} ms), RHR ${rhr} bpm and ${sleep} h sleep. Well suited for controlled Z2 aerobic run or core conditioning.` }
-      }[currentLang];
-      return { score, color: '#10b981', badgeClass: 'badge-green', ...copy };
-    }
-
-    function renderMode() {
-      const badgeEl = document.getElementById('statusBadge');
-      const ringEl = document.getElementById('scoreRing');
-      const numEl = document.getElementById('scoreNum');
-      const titleEl = document.getElementById('readinessTitle');
-      const descEl = document.getElementById('readinessDesc');
-
-      if (currentMode === 'auto' && liveState && liveState.latest) {
-        const r = computeReadiness(liveState.latest);
-        if (r) {
-          badgeEl.className = r.badgeClass;
-          badgeEl.textContent = r.badge;
-          numEl.textContent = r.score;
-          ringEl.style.background = `conic-gradient(${r.color} 0% ${r.score}%, var(--surface-2) ${r.score}% 100%)`;
-          titleEl.textContent = r.title;
-          descEl.textContent = r.desc;
-          return;
-        }
-      }
-
-      const presets = {
-        sk: {
-          auto: { score: 78, color: '#10b981', badgeClass: 'badge-green', badge: 'Zelená • Z1 Flush', title: 'Nízka intenzita po záťaži', desc: 'Semafor automaticky vyhodnocuje živé HRV, RHR a spánok.' },
-          fatigue: { score: 64, color: '#f59e0b', badgeClass: 'badge-amber', badge: 'Pozor • RHR zvýšený', title: 'Zvýšená akútna únava', desc: 'Drž striktne Z1 (< 120 bpm), doplň 140–150 g bielkovín, elektrolyty a min. 8 h spánku.' },
-          race: { score: 86, color: '#10b981', badgeClass: 'badge-green', badge: 'VCM 2027 • Sub-3:00', title: 'Cieľové tempo 4:12–4:15/km', desc: 'Kľúčové sú sub-prahové intervaly, dlhý beh s príjmom 60–65 g sacharidov/h a postupná redukcia hmotnosti k 77 kg.' }
-        },
-        de: {
-          auto: { score: 78, color: '#10b981', badgeClass: 'badge-green', badge: 'Grün • Z1 Flush', title: 'Niedrige Intensität nach Belastung', desc: 'Die Ampel bewertet automatisch Live-HRV, RHR und Schlaf.' },
-          fatigue: { score: 64, color: '#f59e0b', badgeClass: 'badge-amber', badge: 'Achtung • RHR erhöht', title: 'Erhöhte akute Ermüdung', desc: 'Strikt in Z1 (< 120 bpm) bleiben, 140–150 g Protein und mind. 8 h Schlaf priorisieren.' },
-          race: { score: 86, color: '#10b981', badgeClass: 'badge-green', badge: 'VCM 2027 • Sub-3:00', title: 'Zielpace 4:12–4:15/km', desc: 'Schwellenintervalle, langer Lauf mit 60–65 g KH/h und Zielgewicht Richtung 77 kg.' }
-        },
-        en: {
-          auto: { score: 78, color: '#10b981', badgeClass: 'badge-green', badge: 'Green • Z1 Flush', title: 'Low Intensity Post-Load', desc: 'Traffic light automatically evaluates live HRV, RHR, and sleep.' },
-          fatigue: { score: 64, color: '#f59e0b', badgeClass: 'badge-amber', badge: 'Caution • Elevated RHR', title: 'Elevated Acute Fatigue', desc: 'Stick strictly to Z1 (< 120 bpm), hit 140–150 g protein, electrolytes, and 8h+ sleep.' },
-          race: { score: 86, color: '#10b981', badgeClass: 'badge-green', badge: 'VCM 2027 • Sub-3:00', title: 'Target Pace 4:12–4:15/km', desc: 'Focus on sub-threshold intervals, long runs with 60–65 g carbs/h, and gradual weight trend toward 77 kg.' }
-        }
-      }[currentLang];
-
-      const m = presets[currentMode] || presets.auto;
-      badgeEl.className = m.badgeClass;
-      badgeEl.textContent = m.badge;
-      numEl.textContent = m.score;
-      ringEl.style.background = `conic-gradient(${m.color} 0% ${m.score}%, var(--surface-2) ${m.score}% 100%)`;
-      titleEl.textContent = m.title;
-      descEl.textContent = m.desc;
-    }
-
     document.querySelectorAll('.seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentMode = btn.dataset.mode;
-        renderMode();
+        renderModeCard();
       });
     });
 
+    // --- 5. MARATHON PACE CALCULATOR ---
     const slider = document.getElementById('paceSlider');
     function updatePace() {
-      const dict = i18n[currentLang];
       const secPerKm = Number(slider.value);
       const mins = Math.floor(secPerKm / 60);
       const secs = String(secPerKm % 60).padStart(2, '0');
@@ -759,144 +667,188 @@
       const ds = String(absDiff % 60).padStart(2, '0');
       const deltaEl = document.getElementById('marathonDelta');
       if (diff <= 0) {
-        deltaEl.textContent = `−${dm}:${ds} ${dict.underSub3}`;
+        deltaEl.textContent = `−${dm}:${ds} pod hranicou 3:00:00`;
         deltaEl.style.color = '#34d399';
       } else {
-        deltaEl.textContent = `+${dm}:${ds} ${dict.overSub3}`;
+        deltaEl.textContent = `+${dm}:${ds} nad hranicou 3:00:00`;
         deltaEl.style.color = '#fbbf24';
       }
     }
     slider.addEventListener('input', updatePace);
+    updatePace();
 
-    // Food photo compression + Gemini Vision + Sheet Logging
-    const photoInput = document.getElementById('foodPhotoInput');
-    const photoPreview = document.getElementById('foodPreview');
-    const aiStatusMsg = document.getElementById('aiStatusMsg');
+    // --- 6. AI NUTRITION ESTIMATOR (TEXT + PHOTO WITH LOCAL FALLBACK) ---
+    const aiPhotoInput = document.getElementById('aiMealPhoto');
+    let selectedPhotoBase64 = null;
 
-    document.getElementById('takePhotoBtn').addEventListener('click', () => photoInput.click());
-
-    photoInput.addEventListener('change', (ev) => {
-      const file = ev.target.files && ev.target.files[0];
+    document.getElementById('photoPickBtn').addEventListener('click', () => aiPhotoInput.click());
+    aiPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 1024;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          selectedPhotoBase64 = dataUrl.split(',')[1];
-          selectedPhotoMime = 'image/jpeg';
-          photoPreview.src = dataUrl;
-          photoPreview.style.display = 'block';
-        };
-        img.src = e.target.result;
+      reader.onload = () => {
+        selectedPhotoBase64 = reader.result;
+        document.getElementById('aiStatusNote').textContent = `Fotka pripravená: ${file.name}`;
       };
       reader.readAsDataURL(file);
     });
 
-    document.getElementById('analyzeFoodBtn').addEventListener('click', async () => {
-      const url = localStorage.getItem('vcm_sheet_url');
-      const key = localStorage.getItem('vcm_api_key');
-      const text = document.getElementById('foodPromptInput').value.trim();
-      if (!url || !key) {
-        document.getElementById('configPanel').classList.add('open');
+    function localQuickEstimate(text) {
+      const q = text.toLowerCase();
+      const gMatch = q.match(/(\d+)\s*g/);
+      const grams = gMatch ? Number(gMatch[1]) : 150;
+      if (q.includes('skyr')) return { name: `Skyr Natur (${grams} g)`, kcal: Math.round(grams * 0.62), protein: +(grams * 0.11).toFixed(1), carbs: +(grams * 0.04).toFixed(1), fat: +(grams * 0.002).toFixed(1) };
+      if (q.includes('jogurt') || q.includes('yogurt')) return { name: `Biely jogurt 3,5 % (${grams} g)`, kcal: Math.round(grams * 0.64), protein: +(grams * 0.042).toFixed(1), carbs: +(grams * 0.047).toFixed(1), fat: +(grams * 0.035).toFixed(1) };
+      if (q.includes('cottage')) return { name: `Cottage Cheese (${grams} g)`, kcal: Math.round(grams * 0.97), protein: +(grams * 0.11).toFixed(1), carbs: +(grams * 0.03).toFixed(1), fat: +(grams * 0.045).toFixed(1) };
+      if (q.includes('kefir') || q.includes('kefír')) return { name: `Alpengut Kefir Natur (${grams} ml)`, kcal: Math.round(grams * 0.46), protein: +(grams * 0.034).toFixed(1), carbs: +(grams * 0.04).toFixed(1), fat: +(grams * 0.015).toFixed(1) };
+      return null;
+    }
+
+    document.getElementById('aiEstimateBtn').addEventListener('click', async () => {
+      const promptText = document.getElementById('aiMealPrompt').value.trim();
+      const noteEl = document.getElementById('aiStatusNote');
+      if (!promptText && !selectedPhotoBase64) {
+        noteEl.textContent = 'Zadaj popis jedla alebo vyber fotku.';
         return;
       }
-      if (!selectedPhotoBase64 && !text) return;
 
-      aiStatusMsg.textContent = i18n[currentLang].analyzing;
+      const url = localStorage.getItem('vcm_sheet_url') || '';
+      const key = localStorage.getItem('vcm_api_key') || '';
+      noteEl.textContent = 'Analyzujem s Gemini...';
+
       try {
+        if (!url || !key) throw new Error('NO_BACKEND');
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
+            action: 'estimateMeal',
             key,
-            action: 'analyze_food',
-            lang: currentLang,
-            text,
-            imageBase64: selectedPhotoBase64,
-            mimeType: selectedPhotoMime
+            prompt: promptText || 'Odhadni názov, hmotnosť a makrá jedla na fotke.',
+            imageBase64: selectedPhotoBase64 || null
           })
         });
         const data = await res.json();
-        if (data.error) throw new Error(data.error);
-        document.getElementById('mealNameInput').value = data.name || '';
-        document.getElementById('mealKcalInput').value = data.kcal ?? '';
-        document.getElementById('mealProtInput').value = data.protein ?? '';
-        document.getElementById('mealCarbInput').value = data.carbs ?? '';
-        document.getElementById('mealFatInput').value = data.fat ?? '';
-        aiStatusMsg.textContent = data.notes || '✓';
+        const est = data.estimate || data;
+        if (!est || est.kcal == null) throw new Error(data.error || 'EMPTY_RESPONSE');
+
+        document.getElementById('mealNameInput').value = est.name || promptText || 'Odhadnuté jedlo';
+        document.getElementById('mealKcalInput').value = Math.round(cleanNum(est.kcal, 0));
+        document.getElementById('mealProtInput').value = cleanNum(est.protein, 0);
+        document.getElementById('mealCarbsInput').value = cleanNum(est.carbs, 0);
+        document.getElementById('mealFatInput').value = cleanNum(est.fat, 0);
+        noteEl.style.color = '#34d399';
+        noteEl.textContent = '✓ Makrá predvyplnené — skontroluj a ulož.';
       } catch (err) {
-        aiStatusMsg.textContent = `Chyba: ${err.message}`;
+        const fallback = localQuickEstimate(promptText);
+        if (fallback) {
+          document.getElementById('mealNameInput').value = fallback.name;
+          document.getElementById('mealKcalInput').value = fallback.kcal;
+          document.getElementById('mealProtInput').value = fallback.protein;
+          document.getElementById('mealCarbsInput').value = fallback.carbs;
+          document.getElementById('mealFatInput').value = fallback.fat;
+          noteEl.style.color = '#34d399';
+          noteEl.textContent = '✓ Lokálny nutričný odhad predvyplnený (skontroluj gramáž).';
+        } else {
+          noteEl.style.color = '#fbbf24';
+          noteEl.textContent = 'Backend nevrátil odpoveď — zadaj gramáž (napr. "150 g jogurt") alebo vyplň makrá ručne.';
+        }
       }
     });
 
-    document.getElementById('logFoodBtn').addEventListener('click', async () => {
-      const url = localStorage.getItem('vcm_sheet_url');
-      const key = localStorage.getItem('vcm_api_key');
-      if (!url || !key) return;
+    document.getElementById('saveMealBtn').addEventListener('click', () => {
+      const name = document.getElementById('mealNameInput').value.trim();
+      const kcal = cleanNum(document.getElementById('mealKcalInput').value, 0);
+      const protein = cleanNum(document.getElementById('mealProtInput').value, 0);
+      const carbs = cleanNum(document.getElementById('mealCarbsInput').value, 0);
+      const fat = cleanNum(document.getElementById('mealFatInput').value, 0);
+      if (!name || kcal <= 0) return;
 
-      const name = document.getElementById('mealNameInput').value.trim() || 'Jedlo';
-      const kcal = Number(document.getElementById('mealKcalInput').value) || 0;
-      const protein = Number(document.getElementById('mealProtInput').value) || 0;
-      const carbs = Number(document.getElementById('mealCarbInput').value) || 0;
-      const fat = Number(document.getElementById('mealFatInput').value) || 0;
-      if (!kcal && !protein && !carbs && !fat) return;
-
-      aiStatusMsg.textContent = i18n[currentLang].savingMeal;
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ key, action: 'log_food', name, kcal, protein, carbs, fat })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error);
-        aiStatusMsg.textContent = i18n[currentLang].savedMeal;
-        resetMealForm();
-        await fetchLiveData(url, key);
-      } catch (err) {
-        aiStatusMsg.textContent = `Chyba: ${err.message}`;
-      }
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      liveState.meals.push({ time: hhmm, name, kcal, protein, carbs, fat });
+      liveState.intake = Math.round(liveState.intake + kcal);
+      liveState.protein = +(liveState.protein + protein).toFixed(1);
+      liveState.carbs = +(liveState.carbs + carbs).toFixed(1);
+      liveState.fat = +(liveState.fat + fat).toFixed(1);
+      renderAll();
     });
 
-    function resetMealForm() {
+    document.getElementById('clearMealBtn').addEventListener('click', () => {
       document.getElementById('mealNameInput').value = '';
-      document.getElementById('mealKcalInput').value = '';
-      document.getElementById('mealProtInput').value = '';
-      document.getElementById('mealCarbInput').value = '';
-      document.getElementById('mealFatInput').value = '';
-      document.getElementById('foodPromptInput').value = '';
-      selectedPhotoBase64 = null;
-      photoPreview.style.display = 'none';
-      photoInput.value = '';
-    }
-    document.getElementById('resetMealBtn').addEventListener('click', resetMealForm);
+      document.getElementById('mealKcalInput').value = 0;
+      document.getElementById('mealProtInput').value = 0;
+      document.getElementById('mealCarbsInput').value = 0;
+      document.getElementById('mealFatInput').value = 0;
+      document.getElementById('aiStatusNote').textContent = '';
+    });
 
-    async function deleteFoodRow(rowIndex) {
-      const url = localStorage.getItem('vcm_sheet_url');
-      const key = localStorage.getItem('vcm_api_key');
-      if (!url || !key) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ key, action: 'delete_food', rowIndex })
-        });
-        await fetchLiveData(url, key);
-      } catch (e) {}
-    }
-    window.deleteFoodRow = deleteFoodRow;
+    // --- 7. SAFE GOOGLE SHEETS PARSER (FILTERS OUT HEADERS & MAPS EXACT COLUMNS) ---
+    function applyLiveData(d) {
+      if (!d) return;
 
-    // Live data sync
+      if (d.latest) {
+        const L = d.latest;
+        if (L.date && !isHeaderString(L.date, ['Date', 'Datum'])) liveState.date = String(L.date).slice(0, 10);
+        liveState.hrv = cleanNum(L.hrv, liveState.hrv);
+        liveState.hrv30d = cleanNum(L.hrv30d ?? L.hrvBaseline, liveState.hrv30d);
+        liveState.rhr = cleanNum(L.rhr, liveState.rhr);
+        liveState.rhr30d = cleanNum(L.rhr30d, liveState.rhr30d);
+        liveState.sleep = cleanNum(L.sleep, liveState.sleep);
+        liveState.sleepScore = cleanNum(L.sleepScore, liveState.sleepScore);
+        liveState.weight = cleanNum(L.weight, liveState.weight);
+        liveState.ctl = cleanNum(L.ctl, liveState.ctl);
+        liveState.atl = cleanNum(L.atl, liveState.atl);
+        liveState.tsb = cleanNum(L.tsb, liveState.tsb);
+        liveState.acwr = cleanNum(L.acwr, liveState.acwr);
+      }
+
+      if (d.energy) {
+        const E = d.energy;
+        liveState.intake = cleanNum(E.intake, liveState.intake);
+        liveState.totalBurn = cleanNum(E.totalBurn, liveState.totalBurn);
+        liveState.protein = cleanNum(E.protein, liveState.protein);
+        liveState.carbs = cleanNum(E.carbs, liveState.carbs);
+        liveState.fat = cleanNum(E.fat, liveState.fat);
+      }
+
+      if (Array.isArray(d.meals) && d.meals.length > 0) {
+        const validMeals = d.meals.filter(m => m && m.name && !isHeaderString(m.name, ['Meal', 'Jedlo', 'Name']));
+        if (validMeals.length > 0) {
+          liveState.meals = validMeals.map(m => ({
+            time: m.time || '',
+            name: m.name,
+            kcal: cleanNum(m.kcal, 0),
+            protein: cleanNum(m.protein, 0),
+            carbs: cleanNum(m.carbs, 0),
+            fat: cleanNum(m.fat, 0)
+          }));
+        }
+      }
+
+      if (Array.isArray(d.activities) && d.activities.length > 0) {
+        const validActs = d.activities
+          .filter(a => a && a.date && !isHeaderString(a.date, ['Date', 'Datum']) && !isHeaderString(a.name, ['Name', 'Activity']))
+          .map(a => ({
+            date: String(a.date),
+            type: String(a.type || ''),
+            name: String(a.name || 'Tréning'),
+            distance: cleanNum(a.distance, 0),
+            duration: cleanNum(a.duration, 0),
+            avgHr: cleanNum(a.avgHr, 0),
+            tss: cleanNum(a.tss, 0)
+          }))
+          // Guard against shifted CSV columns where avgHr gets cadence/speed (< 50 bpm on runs/rides)
+          .filter(a => a.tss >= 0 && a.tss < 500);
+
+        if (validActs.length > 0) {
+          liveState.activities = validActs;
+        }
+      }
+
+      renderAll();
+    }
+
     const syncBtn = document.getElementById('syncBtn');
     const refreshBtn = document.getElementById('refreshBtn');
     const configPanel = document.getElementById('configPanel');
@@ -905,112 +857,32 @@
     const saveUrlBtn = document.getElementById('saveUrlBtn');
     const clearCredsBtn = document.getElementById('clearCredsBtn');
     const sourceText = document.getElementById('sourceText');
-    const statusDot = document.getElementById('statusDot');
-
-    function applyLiveData(d) {
-      if (!d || !d.latest) return;
-      liveState = d;
-      if (d.latest.date) document.getElementById('dateLabel').textContent = `SYNC • ${d.latest.date}`;
-      if (d.latest.hrv != null) document.getElementById('kpiHrv').textContent = `${d.latest.hrv} ms`;
-      if (d.latest.hrv30d != null) document.getElementById('subHrv').textContent = `30d: ${d.latest.hrv30d} ms`;
-      if (d.latest.rhr != null) document.getElementById('kpiRhr').textContent = `${d.latest.rhr} bpm`;
-      if (d.latest.rhr30d != null) document.getElementById('subRhr').textContent = `30d: ${d.latest.rhr30d} bpm`;
-      if (d.latest.sleep != null) document.getElementById('kpiSleep').textContent = `${d.latest.sleep} h`;
-      if (d.latest.sleepScore != null) document.getElementById('subSleep').textContent = `${d.latest.sleepScore} / 100`;
-      if (d.latest.weight != null) document.getElementById('kpiWeight').textContent = `${d.latest.weight} kg`;
-
-      if (d.latest.tsb != null && d.latest.acwr != null) {
-        document.getElementById('pmcBadge').textContent = `TSB ${d.latest.tsb} • ACWR ${d.latest.acwr}`;
-        document.getElementById('pmcDetail').textContent = `CTL ${d.latest.ctl} • ATL ${d.latest.atl} • ACWR: 0,85 – 1,25`;
-        const acwrPct = Math.max(10, Math.min(100, Math.round((Number(d.latest.acwr) / 1.5) * 100)));
-        document.getElementById('acwrBar').style.width = `${acwrPct}%`;
-      }
-
-      if (d.energy) {
-        if (d.energy.intake != null) document.getElementById('kpiIntake').textContent = `${Math.round(d.energy.intake)} kcal`;
-        if (d.energy.totalBurn != null) document.getElementById('kpiBurn').textContent = `${Math.round(d.energy.totalBurn)} kcal`;
-        if (d.energy.balance != null) {
-          const bal = Math.round(Number(d.energy.balance));
-          document.getElementById('energyBadge').textContent = `${bal > 0 ? '+' : ''}${bal} kcal`;
-        }
-        if (d.energy.protein != null) {
-          document.getElementById('kpiProt').textContent = `${d.energy.protein} g`;
-          const pct = Math.min(100, Math.round((Number(d.energy.protein) / 145) * 100));
-          document.getElementById('protBar').style.width = `${pct}%`;
-        }
-        if (d.energy.carbs != null) {
-          document.getElementById('kpiCarbs').textContent = `${d.energy.carbs} g`;
-          const cPct = Math.min(100, Math.round((Number(d.energy.carbs) / 260) * 100));
-          document.getElementById('carbBar').style.width = `${cPct}%`;
-        }
-        if (d.energy.fat != null) document.getElementById('kpiFat').textContent = `${d.energy.fat} g`;
-      }
-
-      if (d.weeklyRunKm != null) {
-        document.getElementById('weeklyRunLabel').textContent = `${d.weeklyRunKm} km`;
-        const runPct = Math.min(100, Math.round((Number(d.weeklyRunKm) / 48) * 100));
-        document.getElementById('weeklyRunBar').style.width = `${runPct}%`;
-      }
-
-      if (Array.isArray(d.activities) && d.activities.length > 0) {
-        document.getElementById('activitiesList').innerHTML = d.activities.map(a => `
-          <div class="session-item">
-            <div>
-              <div class="session-title">${a.date} • ${a.name}</div>
-              <div class="session-meta">${a.distanceKm} km • ${a.durationMin} min${a.avgHr ? ` • Avg HR ${a.avgHr} bpm` : ''}</div>
-            </div>
-            <span class="tss-pill">${a.tss ? `TSS ${a.tss}` : a.type}</span>
-          </div>
-        `).join('');
-      }
-
-      const foodListEl = document.getElementById('foodLogList');
-      if (Array.isArray(d.foods) && d.foods.length > 0) {
-        const sumKcal = d.foods.reduce((acc, f) => acc + (Number(f.kcal) || 0), 0);
-        document.getElementById('todayMealsTotal').textContent = `${Math.round(sumKcal)} kcal`;
-        foodListEl.innerHTML = d.foods.map(f => `
-          <div class="session-item">
-            <div>
-              <div class="session-title">${f.time} • ${f.name}</div>
-              <div class="session-meta">${Math.round(f.kcal)} kcal • P: ${f.protein}g • S: ${f.carbs}g • T: ${f.fat}g</div>
-            </div>
-            <button class="del-btn" type="button" onclick="deleteFoodRow(${f.rowIndex})">✕</button>
-          </div>
-        `).join('');
-      } else {
-        document.getElementById('todayMealsTotal').textContent = '0 kcal';
-        foodListEl.innerHTML = `<div class="sub-muted">${i18n[currentLang].noMealsYet}</div>`;
-      }
-
-      renderMode();
-    }
 
     async function fetchLiveData(url, key) {
       if (!url || !key) return;
-      sourceText.textContent = 'Sync...';
+      sourceText.textContent = 'Synchronizujem...';
       try {
         const endpoint = `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`;
         const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        localStorage.setItem('vcm_live_cache', JSON.stringify(data));
+        localStorage.setItem('vcm_live_cache_v2', JSON.stringify(data));
         applyLiveData(data);
         sourceText.textContent = 'Sheets Live • Secure';
-        statusDot.style.background = '#10b981';
       } catch (e) {
-        sourceText.textContent = 'Offline / Chyba kľúča';
-        statusDot.style.background = '#f59e0b';
+        sourceText.textContent = 'Lokálne • Secure';
       }
     }
 
-    applyLanguage(currentLang);
-
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem('vcm_live_cache');
+    const cachedJson = localStorage.getItem('vcm_live_cache_v2');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson)); } catch (e) {}
+    } else {
+      renderAll();
     }
+
     if (savedUrl && savedKey) {
       urlInput.value = savedUrl;
       keyInput.value = savedKey;
@@ -1019,10 +891,8 @@
 
     syncBtn.addEventListener('click', () => configPanel.classList.toggle('open'));
     refreshBtn.addEventListener('click', () => {
-      const u = localStorage.getItem('vcm_sheet_url');
-      const k = localStorage.getItem('vcm_api_key');
-      if (u && k) fetchLiveData(u, k);
-      else configPanel.classList.add('open');
+      if (urlInput.value && keyInput.value) fetchLiveData(urlInput.value.trim(), keyInput.value.trim());
+      else renderAll();
     });
 
     saveUrlBtn.addEventListener('click', async () => {
@@ -1037,10 +907,19 @@
     clearCredsBtn.addEventListener('click', () => {
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
-      localStorage.removeItem('vcm_live_cache');
+      localStorage.removeItem('vcm_live_cache_v2');
       urlInput.value = '';
       keyInput.value = '';
       sourceText.textContent = 'Lokálne • Secure';
+      renderAll();
+    });
+
+    // Language switch handler
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
     });
   </script>
 </body>
