@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forma-maraton-v2-added';
+const CACHE_NAME = 'forma-maraton-v3';
 const ASSETS = [
   './',
   './index.html',
