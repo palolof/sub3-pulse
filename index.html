@@ -27,7 +27,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 16px 16px 96px;
+      padding: calc(48px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -38,9 +38,10 @@
     .eyebrow { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
     h1 { margin: 2px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
     .source-pill {
+      position: relative; z-index: 10; min-height: 38px;
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 999px; font-size: 12px; color: #d1d5db; cursor: pointer;
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; color: #d1d5db; cursor: pointer;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
     .segmented {
@@ -49,6 +50,7 @@
       border-radius: 14px; padding: 4px; gap: 4px; margin-bottom: 14px;
     }
     .seg-btn {
+      position: relative; z-index: 5; min-height: 38px;
       border: none; background: transparent; color: var(--muted);
       padding: 8px 6px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
@@ -101,16 +103,16 @@
     .view { display: none; }
     .view.active { display: block; }
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
       background: rgba(14, 18, 23, 0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
     .bottom-nav-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .nav-btn {
-      border: none; background: transparent; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 600; padding: 6px; border-radius: 10px; cursor: pointer;
+      min-height: 40px; border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 12px; font-weight: 600; padding: 6px; border-radius: 10px; cursor: pointer;
     }
     .nav-btn.active { color: #34d399; background: var(--green-soft); }
     .config-panel {
@@ -119,18 +121,18 @@
     }
     .config-panel.open { display: block; }
     .config-panel input {
-      width: 100%; padding: 8px 10px; border-radius: 8px;
+      width: 100%; padding: 9px 10px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
       font-size: 13px; margin: 6px 0 8px;
     }
     .btn-row { display: flex; gap: 8px; }
     .btn-small {
       background: var(--green); color: #052e16; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .btn-ghost {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
   </style>
 </head>
@@ -141,26 +143,26 @@
         <div class="eyebrow" id="dateLabel">UTOROK, 1. DECEMBRA 2026</div>
         <h1>Sub-3 Pulse</h1>
       </div>
-      <button class="source-pill" id="syncBtn" title="Nastaviť zabezpečené pripojenie">
+      <button class="source-pill" id="syncBtn" type="button" title="Nastaviť zabezpečené pripojenie">
         <span class="dot"></span>
         <span id="sourceText">Lokálne • Secure</span>
       </button>
     </div>
 
     <div class="config-panel" id="configPanel">
-      <div class="sub-muted">Ukladá sa iba lokálne v Safari na tomto zariadení (nikdy nie na GitHub):</div>
+      <div class="sub-muted">Ukladá sa iba lokálne v prehliadači na tomto zariadení (nikdy nie na GitHub):</div>
       <input type="url" id="sheetUrlInput" placeholder="Apps Script Web App URL (https://script.google.com/macros/s/.../exec)" autocomplete="off" />
       <input type="password" id="apiKeyInput" placeholder="Tajný prístupový kľúč (API_KEY)" autocomplete="off" />
       <div class="btn-row">
-        <button class="btn-small" id="saveUrlBtn">Pripojiť &amp; načítať</button>
-        <button class="btn-ghost" id="clearCredsBtn">Vymazať kľúče</button>
+        <button class="btn-small" id="saveUrlBtn" type="button">Pripojiť &amp; načítať</button>
+        <button class="btn-ghost" id="clearCredsBtn" type="button">Vymazať kľúče</button>
       </div>
     </div>
 
     <div class="segmented" id="modeBar">
-      <button class="seg-btn active" data-mode="optimal">Regenerácia / Z1</button>
-      <button class="seg-btn" data-mode="fatigue">Únava / RHR</button>
-      <button class="seg-btn" data-mode="race">VCM Sub-3h</button>
+      <button class="seg-btn active" type="button" data-mode="optimal">Regenerácia / Z1</button>
+      <button class="seg-btn" type="button" data-mode="fatigue">Únava / RHR</button>
+      <button class="seg-btn" type="button" data-mode="race">VCM Sub-3h</button>
     </div>
 
     <!-- VIEW 1: DNES -->
@@ -213,4 +215,269 @@
           <div class="bar-track"><div class="bar-fill amber" id="protBar" style="width:17%"></div></div>
         </div>
         <div class="pillar">
-          <div class
+          <div class="pillar-head"><span>Sacharidy: <strong id="kpiCarbs">130,0 g</strong></span><span class="pillar-target">Tuky: <span id="kpiFat">32,6 g</span></span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width:65%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MARATÓN -->
+    <section class="view" id="view-marathon">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Hlavný cieľ • VCM 2027</span>
+          <span class="badge-green">138 dní (~19,7 týž.)</span>
+        </div>
+        <div style="font-size:20px;font-weight:700">Vienna City Marathon (18. 4. 2027)</div>
+        <div class="sub-muted">Cieľ: &lt; 3:00:00 (hranica 4:16,0/km, cielené tempo 4:12–4:15/km)</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">4 piliere Sub-3:00</span>
+          <span class="badge-green">Blok T2</span>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head"><span>Týždenný beh (cieľ 48–50 km tento týž.)</span><span class="pillar-target">18,1 km z nedele</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:37%"></div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head"><span>Aeróbna efektivita (Decoupling)</span><span class="pillar-target">Cieľ &lt; 5 %</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head"><span>Prahové tempo &amp; Sub-T</span><span class="pillar-target">4×6 min @ 4:08–4:15/km</span></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width:76%"></div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-head"><span>Dlhý beh &amp; Gut Training</span><span class="pillar-target">20 km + 60–65 g S/h</span></div>
+          <div class="bar-track"><div class="bar-fill purple" style="width:78%"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kalkulátor tempa (42,195 km)</span>
+          <span class="badge-green" id="paceBadge">4:14 /km</span>
+        </div>
+        <div class="big-stat" id="marathonTime">2:59:01</div>
+        <div class="sub-muted" id="marathonDelta">−0:59 pod hranicou 3:00:00</div>
+        <input type="range" id="paceSlider" min="240" max="285" value="254" step="1" />
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
+          <span>4:00/km</span><span>4:14/km (Sub-3h)</span><span>4:45/km</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ZÁŤAŽ -->
+    <section class="view" id="view-load">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Rozvrh a zmeny bloku</span>
+          <span class="badge-amber">Odlet 21. 12.</span>
+        </div>
+        <div class="sub-muted">Po 7. 12. bez hokeja (vybavovačky BA), posledný hokej v pondelok 14. 12. pred odletom na Maurícius 21. 12.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px">Kľúčové jednotky (T2)</div>
+        <div class="session-item">
+          <div>
+            <div class="session-title">Po 30. 11. • Vienna Ice Hockey (70,9 min)</div>
+            <div class="session-meta">10,12 km • Avg HR 165 bpm • 46 min Z4+</div>
+          </div>
+          <span class="tss-pill">TSS 102</span>
+        </div>
+        <div class="session-item">
+          <div>
+            <div class="session-title">Ut 1. 12. • Elite Suito — Z1 Flush (45 min)</div>
+            <div class="session-meta">130–145 W • HR &lt; 120 bpm • 90+ rpm</div>
+          </div>
+          <span class="tss-pill">Z1 Flush</span>
+        </div>
+        <div class="session-item">
+          <div>
+            <div class="session-title">Pi 4. 12. • Sub-prahové intervaly (4×6 min)</div>
+            <div class="session-meta">Tempo 4:08–4:15/km • HR 162–170 bpm</div>
+          </div>
+          <span class="tss-pill">Sub-T</span>
+        </div>
+        <div class="session-item">
+          <div>
+            <div class="session-title">Ne 6. 12. • Dlhý beh (20 km, záver 4 km @ 4:15–4:20)</div>
+            <div class="session-meta">Gut training 60–65 g S/h (SiS Beta Fuel)</div>
+          </div>
+          <span class="tss-pill">Long Run</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" type="button" data-target="view-today"><span>Dnes</span></button>
+      <button class="nav-btn" type="button" data-target="view-marathon"><span>Maratón</span></button>
+      <button class="nav-btn" type="button" data-target="view-load"><span>Záťaž</span></button>
+    </div>
+  </nav>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+
+    const modes = {
+      optimal: {
+        badge: 'Zelená • Z1 Flush',
+        score: 78,
+        title: 'Nízka intenzita po hokeji',
+        desc: 'HRV 64 ms je v zelenom pásme nad 30d baseline (58,3 ms), no RHR 53 bpm (+7 bpm) a spánok 7,20 h po zápase (TSS 102) velia dať len ľahké vyplavenie na Elite Suito.'
+      },
+      fatigue: {
+        badge: 'Pozor • RHR +7 bpm',
+        score: 64,
+        title: 'Zvýšená akútna únava po zápase',
+        desc: 'Po 70,9 min hokeja (46 min v Z4+) drž striktne Z1 (< 120 bpm), spánok 8h+ a doplň 140–150 g bielkovín.'
+      },
+      race: {
+        badge: 'VCM 2027 • Sub-3:00',
+        score: 86,
+        title: 'Cieľové tempo 4:12–4:15/km',
+        desc: 'Zostáva 138 dní do VCM 2027. Kľúčové sú piatkové sub-prahové úseky, nedeľný 20 km beh s príjmom sacharidov a váha smerom k 77 kg.'
+      }
+    };
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = modes[btn.dataset.mode];
+        document.getElementById('statusBadge').textContent = m.badge;
+        document.getElementById('scoreNum').textContent = m.score;
+        document.getElementById('readinessTitle').textContent = m.title;
+        document.getElementById('readinessDesc').textContent = m.desc;
+      });
+    });
+
+    const slider = document.getElementById('paceSlider');
+    function updatePace() {
+      const secPerKm = Number(slider.value);
+      const mins = Math.floor(secPerKm / 60);
+      const secs = String(secPerKm % 60).padStart(2, '0');
+      document.getElementById('paceBadge').textContent = `${mins}:${secs} /km`;
+
+      const totalSec = Math.round(secPerKm * 42.195);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      document.getElementById('marathonTime').textContent =
+        `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      const diff = totalSec - 10800;
+      const absDiff = Math.abs(diff);
+      const dm = Math.floor(absDiff / 60);
+      const ds = String(absDiff % 60).padStart(2, '0');
+      const deltaEl = document.getElementById('marathonDelta');
+      if (diff <= 0) {
+        deltaEl.textContent = `−${dm}:${ds} pod hranicou 3:00:00`;
+        deltaEl.style.color = '#34d399';
+      } else {
+        deltaEl.textContent = `+${dm}:${ds} nad hranicou 3:00:00`;
+        deltaEl.style.color = '#fbbf24';
+      }
+    }
+    slider.addEventListener('input', updatePace);
+    updatePace();
+
+    const syncBtn = document.getElementById('syncBtn');
+    const configPanel = document.getElementById('configPanel');
+    const urlInput = document.getElementById('sheetUrlInput');
+    const keyInput = document.getElementById('apiKeyInput');
+    const saveUrlBtn = document.getElementById('saveUrlBtn');
+    const clearCredsBtn = document.getElementById('clearCredsBtn');
+    const sourceText = document.getElementById('sourceText');
+
+    function applyLiveData(d) {
+      if (!d || !d.latest) return;
+      if (d.latest.date) document.getElementById('dateLabel').textContent = `SYNC • ${d.latest.date}`;
+      if (d.latest.hrv != null) document.getElementById('kpiHrv').textContent = `${d.latest.hrv} ms`;
+      if (d.latest.rhr != null) document.getElementById('kpiRhr').textContent = `${d.latest.rhr} bpm`;
+      if (d.latest.sleep != null) document.getElementById('kpiSleep').textContent = `${d.latest.sleep} h`;
+      if (d.latest.weight != null) document.getElementById('kpiWeight').textContent = `${d.latest.weight} kg`;
+      if (d.latest.tsb != null && d.latest.acwr != null) {
+        document.getElementById('pmcBadge').textContent = `TSB ${d.latest.tsb} • ACWR ${d.latest.acwr}`;
+        document.getElementById('pmcDetail').textContent = `CTL ${d.latest.ctl} • ATL ${d.latest.atl} • Optimálne pásmo ACWR: 0,85 – 1,25`;
+      }
+      if (d.energy) {
+        if (d.energy.intake != null) document.getElementById('kpiIntake').textContent = `${d.energy.intake} kcal`;
+        if (d.energy.totalBurn != null) document.getElementById('kpiBurn').textContent = `${d.energy.totalBurn} kcal`;
+        if (d.energy.protein != null) {
+          document.getElementById('kpiProt').textContent = `${d.energy.protein} g`;
+          const pct = Math.min(100, Math.round((Number(d.energy.protein) / 145) * 100));
+          document.getElementById('protBar').style.width = `${pct}%`;
+        }
+        if (d.energy.carbs != null) document.getElementById('kpiCarbs').textContent = `${d.energy.carbs} g`;
+        if (d.energy.fat != null) document.getElementById('kpiFat').textContent = `${d.energy.fat} g`;
+      }
+    }
+
+    async function fetchLiveData(url, key) {
+      if (!url || !key) return;
+      sourceText.textContent = 'Synchronizujem...';
+      try {
+        const endpoint = `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`;
+        const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        localStorage.setItem('vcm_live_cache', JSON.stringify(data));
+        applyLiveData(data);
+        sourceText.textContent = 'Sheets Live • Secure';
+      } catch (e) {
+        sourceText.textContent = 'Offline / Chyba kľúča';
+      }
+    }
+
+    const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
+    const savedKey = localStorage.getItem('vcm_api_key') || '';
+    const cachedJson = localStorage.getItem('vcm_live_cache');
+    if (cachedJson) {
+      try { applyLiveData(JSON.parse(cachedJson)); } catch (e) {}
+    }
+    if (savedUrl && savedKey) {
+      urlInput.value = savedUrl;
+      keyInput.value = savedKey;
+      fetchLiveData(savedUrl, savedKey);
+    }
+
+    syncBtn.addEventListener('click', () => configPanel.classList.toggle('open'));
+
+    saveUrlBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      const key = keyInput.value.trim();
+      localStorage.setItem('vcm_sheet_url', url);
+      localStorage.setItem('vcm_api_key', key);
+      await fetchLiveData(url, key);
+      configPanel.classList.remove('open');
+    });
+
+    clearCredsBtn.addEventListener('click', () => {
+      localStorage.removeItem('vcm_sheet_url');
+      localStorage.removeItem('vcm_api_key');
+      localStorage.removeItem('vcm_live_cache');
+      urlInput.value = '';
+      keyInput.value = '';
+      sourceText.textContent = 'Lokálne • Secure';
+    });
+  </script>
+</body>
+</html>
