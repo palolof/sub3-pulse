@@ -125,14 +125,32 @@
       background: var(--red-soft); color: #f87171; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .field-label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .text-input, .textarea-input {
+    .text-input, .textarea-input, .select-input {
       width: 100%; padding: 10px 11px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
       font-size: 13px; font-family: inherit;
     }
     .textarea-input { min-height: 62px; resize: vertical; }
     .btn-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .preset-btn {
+      text-align: left; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 12px; padding: 10px; cursor: pointer;
+    }
+    .preset-btn:active { border-color: var(--green); }
+    .preset-name { font-size: 12px; font-weight: 700; color: #f3f4f6; }
+    .preset-macro { font-size: 11px; color: #34d399; margin-top: 2px; }
+    .advice-box {
+      background: var(--surface-2); border-left: 3px solid var(--green);
+      border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 13px; color: #e5e7eb;
+    }
+    .chart-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; margin-top: 10px;
+    }
+    .chart-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
     .btn-primary {
       width: 100%; background: var(--green); color: #052e16; border: none; border-radius: 10px;
       padding: 11px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -182,7 +200,7 @@
   <div class="app">
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SYNC • 01. 12. 2026 21:20</div>
+        <div class="eyebrow" id="dateLabel">SYNC • 02. 12. 2026 21:20</div>
         <h1>Sub-3 Pulse</h1>
       </div>
       <div class="top-actions">
@@ -191,7 +209,7 @@
           <button class="lang-btn" type="button" data-lang="de">DE</button>
           <button class="lang-btn" type="button" data-lang="en">EN</button>
         </div>
-        <button class="icon-btn" id="refreshBtn" type="button" title="Refresh">↻</button>
+        <button class="icon-btn" id="refreshBtn" type="button" title="Live Sync Intervals + Sheets">↻</button>
         <button class="source-pill" id="syncBtn" type="button" title="Connection settings">
           <span class="dot" id="sourceDot"></span>
           <span id="sourceText">Lokálne • Secure</span>
@@ -220,71 +238,116 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="readinessHeader">Semafor pripravenosti</span>
-          <span class="badge-green" id="statusBadge">Zelená • Z2 / Z1 Flush</span>
+          <span class="badge-green" id="statusBadge">Zelená • Plný tréning</span>
         </div>
         <div class="readiness-row">
           <div class="ring" id="scoreRing">
             <div class="ring-inner">
-              <span class="ring-num" id="scoreNum">79</span>
+              <span class="ring-num" id="scoreNum">88</span>
               <span class="ring-sub">/ 100</span>
             </div>
           </div>
           <div>
-            <p class="readiness-title" id="readinessTitle">Stabilná forma • Z2 / Core</p>
-            <p class="readiness-desc" id="readinessDesc">HRV 64 ms (30d: 58,3 ms), RHR 53 bpm a spánok 7,2 h.</p>
+            <p class="readiness-title" id="readinessTitle">Výborná regenerácia • Kvalita</p>
+            <p class="readiness-desc" id="readinessDesc">HRV 76 ms (30d: 58,9 ms), RHR 46 bpm a spánok 7,4 h.</p>
           </div>
         </div>
         <div class="kpi-grid-3">
           <div class="kpi-box">
             <div class="kpi-label">HRV (rMSSD)</div>
-            <div class="kpi-val" id="kpiHrv" style="color:#34d399">64 ms</div>
-            <div class="kpi-sub" id="kpiHrvSub">30d: 58,3 ms</div>
+            <div class="kpi-val" id="kpiHrv" style="color:#34d399">76 ms</div>
+            <div class="kpi-sub" id="kpiHrvSub">30d: 58,9 ms</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label" data-i18n="rhrLabel">Kľudový tep</div>
-            <div class="kpi-val" id="kpiRhr" style="color:#fbbf24">53 bpm</div>
-            <div class="kpi-sub" id="kpiRhrSub">30d: 48,5 bpm</div>
+            <div class="kpi-val" id="kpiRhr" style="color:#34d399">46 bpm</div>
+            <div class="kpi-sub" id="kpiRhrSub">30d: 48,4 bpm</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-label" data-i18n="sleepLabel">Spánok</div>
-            <div class="kpi-val" id="kpiSleep">7,2 h</div>
-            <div class="kpi-sub" id="kpiSleepSub">Skóre 77 / 100</div>
+            <div class="kpi-val" id="kpiSleep">7,4 h</div>
+            <div class="kpi-sub" id="kpiSleepSub">Skóre 80 / 100</div>
           </div>
         </div>
+      </div>
+
+      <!-- NOVÉ: RANNÝ 15s CHECK-IN -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="checkinHeader">Ranný 15s Check-in</span>
+          <span class="badge-green">→ Energy_Balance</span>
+        </div>
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="ciWeightInput" data-i18n="ciWeight">Váha (kg)</label>
+            <input class="text-input" id="ciWeightInput" type="number" step="0.1" value="80.4" />
+          </div>
+          <div>
+            <label class="field-label" for="ciLegsSelect" data-i18n="ciLegs">Nohy</label>
+            <select class="select-input" id="ciLegsSelect">
+              <option value="Svieže (5/5)">Svieže (5/5)</option>
+              <option value="OK (4/5)" selected>OK (4/5)</option>
+              <option value="Ťažké (3/5)">Ťažké (3/5)</option>
+              <option value="Unavené (2/5)">Unavené (2/5)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ciAchillesSelect" data-i18n="ciAchilles">Achilovka</label>
+            <select class="select-input" id="ciAchillesSelect">
+              <option value="0/10 Bez bolesti" selected>0/10 OK</option>
+              <option value="1-2/10 Mierne stuhnutá">1–2/10 Tuhá</option>
+              <option value="3+/10 Pozor">3+/10 Pozor</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-secondary" id="saveCheckinBtn" type="button" style="margin-top:10px" data-i18n="ciSaveBtn">✓ Zapísať ranný check-in</button>
+        <div class="status-note" id="checkinNote" style="margin-top:4px"></div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="pmcHeader">Tréningová forma (PMC)</span>
-          <span class="badge-green" id="pmcBadge">TSB −7,7 • ACWR 1,16</span>
+          <span class="badge-green" id="pmcBadge">TSB −6,2 • ACWR 1,19</span>
         </div>
-        <div class="sub-muted" id="pmcDetail">CTL 47,4 • ATL 55,1 • Optimálne pásmo ACWR: 0,85 – 1,25</div>
-        <div class="bar-track"><div class="bar-fill" id="acwrBar" style="width:74%"></div></div>
+        <div class="sub-muted" id="pmcDetail">CTL 47,6 • ATL 53,8 • Optimálne pásmo ACWR: 0,85 – 1,25</div>
+        <div class="bar-track"><div class="bar-fill" id="acwrBar" style="width:78%"></div></div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="energyHeader">Energetická bilancia &amp; Makrá</span>
-          <span class="badge-amber" id="energyBadge">+456 kcal</span>
+          <span class="badge-amber" id="energyBadge">+617 kcal</span>
         </div>
         <div class="kpi-grid-3">
-          <div class="kpi-box"><div class="kpi-label" data-i18n="intakeLabel">Príjem</div><div class="kpi-val" id="kpiIntake">2 712 kcal</div></div>
-          <div class="kpi-box"><div class="kpi-label" data-i18n="burnLabel">Garmin Výdaj</div><div class="kpi-val" id="kpiBurn">2 256 kcal</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="intakeLabel">Príjem</div><div class="kpi-val" id="kpiIntake">2 833 kcal</div></div>
+          <div class="kpi-box"><div class="kpi-label" data-i18n="burnLabel">Garmin Výdaj</div><div class="kpi-val" id="kpiBurn">2 216 kcal</div></div>
           <div class="kpi-box"><div class="kpi-label" data-i18n="weightLabel">Váha (Cieľ 77)</div><div class="kpi-val" id="kpiWeight">80,4 kg</div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="protLabel">Bielkoviny</span>: <strong id="kpiProt">127,7 g</strong></span><span class="pillar-target" data-i18n="protGoal">Cieľ: 140–150 g</span></div>
-          <div class="bar-track"><div class="bar-fill amber" id="protBar" style="width:88%"></div></div>
+          <div class="pillar-head"><span><span data-i18n="protLabel">Bielkoviny</span>: <strong id="kpiProt">144,4 g</strong></span><span class="pillar-target" data-i18n="protGoal">Cieľ: 140–150 g</span></div>
+          <div class="bar-track"><div class="bar-fill amber" id="protBar" style="width:99%"></div></div>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="carbsLabel">Sacharidy</span>: <strong id="kpiCarbs">332,5 g</strong></span><span class="pillar-target"><span data-i18n="fatLabel">Tuky</span>: <span id="kpiFat">90,9 g</span></span></div>
+          <div class="pillar-head"><span><span data-i18n="carbsLabel">Sacharidy</span>: <strong id="kpiCarbs">332,0 g</strong></span><span class="pillar-target"><span data-i18n="fatLabel">Tuky</span>: <span id="kpiFat">101,9 g</span></span></div>
           <div class="bar-track"><div class="bar-fill blue" id="carbsBar" style="width:92%"></div></div>
         </div>
+        <!-- NOVÉ: DYNAMICKÉ ODPORÚČANIE ČO EŠTE DOJEST -->
+        <div class="advice-box" id="nutritionAdviceBox"></div>
       </div>
     </section>
 
     <!-- VIEW 2: STRAVA -->
     <section class="view" id="view-nutrition">
+      <!-- NOVÉ: 1-TAP PRESETY JEDÁL -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="presetsHeader">1-Tap Presety (Okamžitý zápis)</span>
+          <span class="badge-green">→ Food_Log</span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+        <div class="status-note" id="presetStatusNote" style="margin-top:6px"></div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="aiHeader">AI Odhad jedla (Gemini Vision)</span>
@@ -322,7 +385,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="loggedHeader">Dnešné zapísané jedlá</span>
-          <span class="badge-green" id="loggedMealsTotalBadge">2 712 kcal</span>
+          <span class="badge-green" id="loggedMealsTotalBadge">2 833 kcal</span>
         </div>
         <div id="loggedMealsList"></div>
       </div>
@@ -333,7 +396,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="goalHeader">Hlavný cieľ • VCM 2027</span>
-          <span class="badge-green" id="daysLeftBadge">138 dní (~19,7 týž.)</span>
+          <span class="badge-green" id="daysLeftBadge">137 dní (~19,6 týž.)</span>
         </div>
         <div style="font-size:20px;font-weight:700">Vienna City Marathon (18. 4. 2027)</div>
         <div class="sub-muted" data-i18n="goalSub">Cieľ: &lt; 3:00:00 (hranica 4:16,0/km, cielené tempo 4:12–4:15/km)</div>
@@ -345,8 +408,8 @@
           <span class="badge-green">Live Tracking</span>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span><span data-i18n="p1Label">Týždenný beh (Po–Ne)</span>: <strong id="weeklyRunKm">0,0 km</strong></span><span class="pillar-target">50 – 58 km</span></div>
-          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:4%"></div></div>
+          <div class="pillar-head"><span><span data-i18n="p1Label">Týždenný beh (Po–Ne)</span>: <strong id="weeklyRunKm">10,1 km</strong></span><span class="pillar-target">50 – 58 km</span></div>
+          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:19%"></div></div>
         </div>
         <div class="pillar">
           <div class="pillar-head"><span data-i18n="p2Label">Aeróbna efektivita (Decoupling)</span><span class="pillar-target">&lt; 5 %</span></div>
@@ -354,7 +417,7 @@
         </div>
         <div class="pillar">
           <div class="pillar-head"><span data-i18n="p3Label">Prahové tempo &amp; Sub-T</span><span class="pillar-target">3×8 min @ 4:05–4:15/km</span></div>
-          <div class="bar-track"><div class="bar-fill blue" style="width:76%"></div></div>
+          <div class="bar-track"><div class="bar-fill blue" style="width:88%"></div></div>
         </div>
         <div class="pillar">
           <div class="pillar-head"><span data-i18n="p4Label">Dlhý beh &amp; Gut Training</span><span class="pillar-target">20 km + 60–65 g/h</span></div>
@@ -374,10 +437,55 @@
           <span>4:00/km</span><span>4:14/km (Sub-3h)</span><span>4:45/km</span>
         </div>
       </div>
+
+      <!-- NOVÉ: GÉLOVÁ KALKULAČKA PRE DLHÉ BEHY & MARATÓN -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="gelHeader">Gélová kalkulačka (SIS Beta Fuel 40 g)</span>
+          <span class="badge-amber" id="gelTotalBadge">4 gély • 160 g S</span>
+        </div>
+        <div class="form-grid-3">
+          <div>
+            <label class="field-label" for="gelDistInput" data-i18n="gelDist">Beh (km)</label>
+            <input class="text-input" id="gelDistInput" type="number" value="24" min="10" max="43" />
+          </div>
+          <div>
+            <label class="field-label" for="gelPaceInput" data-i18n="gelPace">Tempo (min/km)</label>
+            <input class="text-input" id="gelPaceInput" type="text" value="5:00" />
+          </div>
+          <div>
+            <label class="field-label" for="gelTargetInput" data-i18n="gelTarget">Cieľ (g/h)</label>
+            <input class="text-input" id="gelTargetInput" type="number" value="65" min="40" max="90" />
+          </div>
+        </div>
+        <div class="advice-box" id="gelPlanOutput" style="margin-top:10px"></div>
+      </div>
     </section>
 
     <!-- VIEW 4: ZÁŤAŽ -->
     <section class="view" id="view-load">
+      <!-- NOVÉ: 14-DŇOVÉ TRENDOVÉ GRAFY -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="trendsHeader">14-dňové trendy (HRV, RHR, Váha)</span>
+          <span class="badge-green">14d Live</span>
+        </div>
+        <div class="chart-box">
+          <div class="chart-legend">
+            <span style="color:#34d399">● HRV (ms)</span>
+            <span style="color:#fbbf24">● RHR (bpm)</span>
+          </div>
+          <svg id="hrvRhrChart" viewBox="0 0 320 95" style="width:100%;height:95px;display:block"></svg>
+        </div>
+        <div class="chart-box">
+          <div class="chart-legend">
+            <span style="color:#3b82f6">● Váha (kg)</span>
+            <span>Cieľ VCM: 77,0 kg</span>
+          </div>
+          <svg id="weightChart" viewBox="0 0 320 80" style="width:100%;height:80px;display:block"></svg>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="notesHeader">Rozvrh a poznámky bloku</span>
@@ -412,7 +520,6 @@
       });
     }
 
-    // --- 1. FULL I18N DICTIONARY (SK / DE / EN) ---
     const I18N = {
       sk: {
         cfgHelp: 'Ukladá sa iba lokálne v prehliadači na tomto zariadení:',
@@ -425,6 +532,11 @@
         rhrLabel: 'Kľudový tep',
         sleepLabel: 'Spánok',
         sleepScorePrefix: 'Skóre',
+        checkinHeader: 'Ranný 15s Check-in',
+        ciWeight: 'Váha (kg)',
+        ciLegs: 'Nohy',
+        ciAchilles: 'Achilovka',
+        ciSaveBtn: '✓ Zapísať ranný check-in',
         pmcHeader: 'Tréningová forma (PMC)',
         pmcZone: 'Optimálne pásmo ACWR: 0,85 – 1,25',
         energyHeader: 'Energetická bilancia & Makrá',
@@ -435,6 +547,7 @@
         protGoal: 'Cieľ: 140–150 g',
         carbsLabel: 'Sacharidy',
         fatLabel: 'Tuky',
+        presetsHeader: '1-Tap Presety (Okamžitý zápis)',
         aiHeader: 'AI Odhad jedla (Gemini Vision)',
         aiSub: 'Odfoť jedlo alebo popíš gramáž. Gemini predvyplní makrá, ktoré môžeš pred uložením upraviť.',
         aiPlaceholder: 'Napr. 100 g Alpengut bezlaktózové mlieko, 180 g biely grécky jogurt...',
@@ -457,6 +570,11 @@
         p3Label: 'Prahové tempo & Sub-T',
         p4Label: 'Dlhý beh & Gut Training',
         calcHeader: 'Kalkulátor tempa (42,195 km)',
+        gelHeader: 'Gélová kalkulačka (SIS Beta Fuel 40 g)',
+        gelDist: 'Beh (km)',
+        gelPace: 'Tempo (min/km)',
+        gelTarget: 'Cieľ (g/h)',
+        trendsHeader: '14-dňové trendy (HRV, RHR, Váha)',
         notesHeader: 'Rozvrh a poznámky bloku',
         notesBody: 'Po 7. 12. bez hokeja (vybavovačky BA), posledný hokej v pondelok 14. 12. pred odletom na Maurícius 21. 12.',
         actsHeader: 'Posledné aktivity (Garmin / Intervals)',
@@ -491,6 +609,11 @@
         rhrLabel: 'Ruhepuls',
         sleepLabel: 'Schlaf',
         sleepScorePrefix: 'Score',
+        checkinHeader: 'Morgen 15s Check-in',
+        ciWeight: 'Gewicht (kg)',
+        ciLegs: 'Beine',
+        ciAchilles: 'Achillessehne',
+        ciSaveBtn: '✓ Morgen-Check-in speichern',
         pmcHeader: 'Trainingsform (PMC)',
         pmcZone: 'Optimaler ACWR-Bereich: 0,85 – 1,25',
         energyHeader: 'Energiebilanz & Makros',
@@ -501,6 +624,7 @@
         protGoal: 'Ziel: 140–150 g',
         carbsLabel: 'Kohlenhydrate',
         fatLabel: 'Fett',
+        presetsHeader: '1-Tap Presets (Sofort speichern)',
         aiHeader: 'KI-Mahlzeitenschätzer (Gemini Vision)',
         aiSub: 'Foto aufnehmen oder Gewicht beschreiben. Gemini füllt Makros vor, die du vor dem Speichern anpassen kannst.',
         aiPlaceholder: 'Z. B. 100 g Alpengut laktosefreie Milch, 180 g griechischer Joghurt...',
@@ -523,6 +647,11 @@
         p3Label: 'Schwellenpace & Sub-T',
         p4Label: 'Langer Lauf & Gut Training',
         calcHeader: 'Pace-Rechner (42,195 km)',
+        gelHeader: 'Gel-Rechner (SIS Beta Fuel 40 g)',
+        gelDist: 'Lauf (km)',
+        gelPace: 'Pace (min/km)',
+        gelTarget: 'Ziel (g/h)',
+        trendsHeader: '14-Tage-Trends (HRV, RHR, Gewicht)',
         notesHeader: 'Blockplan & Notizen',
         notesBody: 'Mo 7. 12. kein Eishockey (Erledigungen BA), letztes Eishockey am Mo 14. 12. vor dem Mauritius-Flug am 21. 12.',
         actsHeader: 'Letzte Aktivitäten (Garmin / Intervals)',
@@ -557,6 +686,11 @@
         rhrLabel: 'Resting HR',
         sleepLabel: 'Sleep',
         sleepScorePrefix: 'Sleep Score',
+        checkinHeader: 'Morning 15s Check-in',
+        ciWeight: 'Weight (kg)',
+        ciLegs: 'Legs',
+        ciAchilles: 'Achilles',
+        ciSaveBtn: '✓ Save Morning Check-in',
         pmcHeader: 'Training Form (PMC)',
         pmcZone: 'Optimal ACWR zone: 0.85 – 1.25',
         energyHeader: 'Energy Balance & Macros',
@@ -567,6 +701,7 @@
         protGoal: 'Goal: 140–150 g',
         carbsLabel: 'Carbs',
         fatLabel: 'Fat',
+        presetsHeader: '1-Tap Presets (Instant Log)',
         aiHeader: 'AI Nutrition Estimator (Gemini Vision)',
         aiSub: 'Snap a meal photo or describe portion weights. Gemini pre-fills macros you can edit before saving.',
         aiPlaceholder: 'E.g. 100 g Alpengut lactose-free milk, 180 g Greek yogurt...',
@@ -589,6 +724,11 @@
         p3Label: 'Threshold Pace & Sub-T',
         p4Label: 'Long Run & Gut Training',
         calcHeader: 'Pace Calculator (42.195 km)',
+        gelHeader: 'Gel Calculator (SIS Beta Fuel 40 g)',
+        gelDist: 'Run (km)',
+        gelPace: 'Pace (min/km)',
+        gelTarget: 'Target (g/h)',
+        trendsHeader: '14-Day Trends (HRV, RHR, Weight)',
         notesHeader: 'Schedule & Block Notes',
         notesBody: 'Mon Dec 7 no hockey (Bratislava errands), final hockey on Mon Dec 14 before Mauritius flight on Dec 21.',
         actsHeader: 'Recent Activities (Garmin / Intervals)',
@@ -614,6 +754,13 @@
       }
     };
 
+    const MEAL_PRESETS = [
+      { short: '☕ Ranná káva + suplementy', name: 'Káva s Alpengut Lactofree mliekom + ranné suplementy', kcal: 95, protein: 5.2, carbs: 7.2, fat: 4.8 },
+      { short: '🥤 Espresso + Nöm 260ml + Whey', name: 'Espresso + Nöm L-free mlieko 1,6 % (260 ml) + Iso Whey (30 g) + kreatín', kcal: 243, protein: 33.3, carbs: 14.7, fat: 5.2 },
+      { short: '🥣 160 g Milbona Skyr Natur', name: 'Milbona Skyr Natur (160 g) so škoricou a bio citrónom', kcal: 102, protein: 17.6, carbs: 7.1, fat: 0.3 },
+      { short: '🍌 Banán + Jablko', name: 'Banán stredný (~115 g) + jablko stredné (~165 g)', kcal: 188, protein: 1.7, carbs: 49.0, fat: 0.6 }
+    ];
+
     let currentLang = localStorage.getItem('vcm_lang') || 'sk';
     if (!I18N[currentLang]) currentLang = 'sk';
 
@@ -633,7 +780,6 @@
       });
     }
 
-    // --- 2. SAFE PARSING & FORMATTING HELPERS ---
     function isHeaderString(val, headerNames) {
       if (val == null) return true;
       const s = String(val).trim();
@@ -667,52 +813,56 @@
       return `${dd}. ${mm}. ${yyyy} ${hh}:${min}`;
     }
 
-    // --- 3. LIVE STATE (2026-12-01 EXACT CLOSED TOTALS: 2712 kcal) ---
-    const DEFAULT_MEALS_2026_12_01 = [
-      { time: '07:30', name: 'Raňajky + káva + suplementy', kcal: 920, protein: 35.1, carbs: 111.4, fat: 33.6 },
-      { time: '16:15', name: 'Oatsnack Kirsch-Kokos (65 g)', kcal: 285, protein: 4.2, carbs: 39.5, fat: 11.5 },
-      { time: '18:35', name: 'BioTechUSA Iso Whey Zero / Protein Shake (30 g)', kcal: 115, protein: 24.0, carbs: 1.5, fat: 1.0 },
-      { time: '18:55', name: 'Lidl Jahodový Cheesecake v poháriku (~95 g)', kcal: 270, protein: 4.5, carbs: 28.0, fat: 15.0 },
-      { time: '19:10', name: 'Rizoto s krevetami, fazuľkami a hráškom (300 g) + Grana Padano (30 g)', kcal: 519, protein: 30.1, carbs: 54.7, fat: 18.0 },
-      { time: '19:20', name: 'Dupľa: Rizoto s fazuľkami a hráškom (137 g) + Grana Padano (15 g)', kcal: 246, protein: 11.1, carbs: 29.4, fat: 8.3 },
-      { time: '19:39', name: 'Lidl Skyr Natur (164 g) + čučoriedky (70 g) + Powidl slivkový lekvár (26 g)', kcal: 194, protein: 18.7, carbs: 29.3, fat: 0.6 },
-      { time: '19:53', name: 'Lidl Cottage Cheese (74 g) + Fladenbrot (35 g)', kcal: 163, protein: 11.1, carbs: 20.1, fat: 3.9 }
-    ];
-
-    const DEFAULT_ACTIVITIES = [
-      { date: '2026-12-01 17:24:00', type: 'VirtualRide', name: 'Elite Suito — Z1 Recovery Flush', distance: 18.32, duration: 47.9, avgHr: 121, tss: 17 },
-      { date: '2026-11-30 19:05:00', type: 'Hockey', name: 'Vienna Ice Hockey', distance: 10.12, duration: 70.9, avgHr: 165, tss: 102 },
-      { date: '2026-11-29 09:15:00', type: 'Run', name: 'Vienna Long Run (Prater)', distance: 18.08, duration: 96.4, avgHr: 144, tss: 78 },
-      { date: '2026-11-28 16:00:00', type: 'WeightTraining', name: 'McFit Gym – Upper Body & Core', distance: 0, duration: 90.2, avgHr: 93, tss: 19 },
-      { date: '2026-11-23 19:05:00', type: 'Hockey', name: 'Ice Hockey', distance: 0, duration: 78.0, avgHr: 164, tss: 108 }
+    const DEFAULT_TRENDS = [
+      { date: '11-19', hrv: 58, rhr: 49, weight: 80.9, acwr: 1.05 },
+      { date: '11-21', hrv: 61, rhr: 48, weight: 80.7, acwr: 1.08 },
+      { date: '11-23', hrv: 56, rhr: 50, weight: 80.8, acwr: 1.12 },
+      { date: '11-25', hrv: 63, rhr: 48, weight: 80.6, acwr: 1.10 },
+      { date: '11-27', hrv: 65, rhr: 47, weight: 80.5, acwr: 1.14 },
+      { date: '11-29', hrv: 60, rhr: 49, weight: 80.5, acwr: 1.18 },
+      { date: '12-01', hrv: 64, rhr: 53, weight: 80.4, acwr: 1.16 },
+      { date: '12-02', hrv: 76, rhr: 46, weight: 80.4, acwr: 1.19 }
     ];
 
     const liveState = {
-      date: '2026-12-01',
+      date: '2026-12-02',
       lastSyncedAt: localStorage.getItem('vcm_last_sync_ts') || formatSyncTimestamp(new Date()),
-      hrv: 64,
-      hrv30d: 58.3,
-      rhr: 53,
-      rhr30d: 48.5,
-      sleep: 7.2,
-      sleepScore: 77,
+      hrv: 76,
+      hrv30d: 58.9,
+      rhr: 46,
+      rhr30d: 48.4,
+      sleep: 7.4,
+      sleepScore: 80,
       weight: 80.4,
-      ctl: 47.4,
-      atl: 55.1,
-      tsb: -7.7,
-      acwr: 1.16,
-      intake: 2712,
-      totalBurn: 2256,
-      protein: 127.7,
-      carbs: 332.5,
-      fat: 90.9,
-      meals: [...DEFAULT_MEALS_2026_12_01],
-      activities: [...DEFAULT_ACTIVITIES]
+      ctl: 47.6,
+      atl: 53.8,
+      tsb: -6.2,
+      acwr: 1.19,
+      targetIntake: 2900,
+      intake: 2833,
+      totalBurn: 2216,
+      protein: 144.4,
+      carbs: 332.0,
+      fat: 101.9,
+      trends: [...DEFAULT_TRENDS],
+      meals: [
+        { time: '20:15', name: 'Milbona Skyr Natur (160 g) so škoricou, bio citrónovou šťavou + 2 kapsuly magnézia + ESN Creatine Stick', kcal: 102, protein: 17.6, carbs: 7.1, fat: 0.3 },
+        { time: '18:25', name: 'Vapiano Menu: Campanelle Carbonara (Chili & Knoblauch), šalát, 2 plátky ciabatty + Grapefruit-Thymian limo', kcal: 1520, protein: 48.6, carbs: 180.0, fat: 66.0 },
+        { time: '17:45', name: 'Banán stredný (~115 g) + jablko stredné (~165 g)', kcal: 188, protein: 1.7, carbs: 49.0, fat: 0.6 },
+        { time: '14:30', name: 'Espresso + Nöm L-free mlieko 1,6 % (260 ml) + BioTechUSA Iso Whey Zero (30 g) + kreatín (5 g)', kcal: 243, protein: 33.3, carbs: 14.7, fat: 5.2 },
+        { time: '12:54', name: 'Dean & David Mango Chicken Curry (porcia)', kcal: 685, protein: 38.0, carbs: 74.0, fat: 25.0 },
+        { time: '07:30', name: 'Káva s Alpengut Lactofree mliekom + ranné suplementy', kcal: 95, protein: 5.2, carbs: 7.2, fat: 4.8 }
+      ],
+      activities: [
+        { date: '2026-12-02 11:23:00', type: 'Run', name: 'Vienna - VCM27 | 3×8min Sub-Trsh (4:15/km)', distance: 10.06, duration: 52.0, avgHr: 156, tss: 61 },
+        { date: '2026-12-01 17:24:00', type: 'VirtualRide', name: 'Elite Suito — Z1 Recovery Flush', distance: 18.32, duration: 47.9, avgHr: 121, tss: 17 },
+        { date: '2026-11-30 19:05:00', type: 'Hockey', name: 'Vienna Ice Hockey', distance: 10.12, duration: 70.9, avgHr: 165, tss: 102 },
+        { date: '2026-11-29 09:15:00', type: 'Run', name: 'Vienna Long Run (Prater)', distance: 18.08, duration: 96.4, avgHr: 144, tss: 78 }
+      ]
     };
 
     let currentMode = 'auto';
 
-    // --- 4. RENDER FUNCTIONS ---
     function renderModeCard() {
       const t = I18N[currentLang];
       const badgeEl = document.getElementById('statusBadge');
@@ -748,13 +898,83 @@
       }
     }
 
+    function renderNutritionAdvice() {
+      const box = document.getElementById('nutritionAdviceBox');
+      if (!box) return;
+      const target = cleanNum(liveState.targetIntake, 2650);
+      const remKcal = Math.round(target - liveState.intake);
+      const remProt = Math.max(0, +(145 - liveState.protein).toFixed(1));
+
+      if (remKcal <= 150 && remProt <= 8) {
+        box.innerHTML = `✅ <strong>Deň splnený:</strong> Máš ${Math.round(liveState.intake)} kcal a ${formatNum(liveState.protein)} g bielkovín. Už len voda a magnézium pred spaním.`;
+      } else if (remKcal <= 260) {
+        box.innerHTML = `💡 <strong>Čo ešte dojesť:</strong> Zostáva ~${Math.max(0, remKcal)} kcal a <strong>${formatNum(remProt)} g B</strong> → ideálne <strong>160–180 g Milbona Skyr Natur</strong> (102 kcal, 17,6 g B).`;
+      } else {
+        box.innerHTML = `💡 <strong>Zostávajúci rozpočet (${target} kcal):</strong> Ešte <strong>${remKcal} kcal</strong> a <strong>${formatNum(remProt)} g bielkovín</strong> → kombinuj komplexné sacharidy (ryža/zemiaky/cestoviny) + ~40 g bielkovín.`;
+      }
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById('presetGrid');
+      if (!grid) return;
+      grid.innerHTML = MEAL_PRESETS.map((p, i) => `
+        <button class="preset-btn" type="button" data-preset="${i}">
+          <div class="preset-name">${p.short}</div>
+          <div class="preset-macro">${p.kcal} kcal • ${p.protein}g B • ${p.carbs}g S</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = MEAL_PRESETS[Number(btn.dataset.preset)];
+          if (p) saveMealToBackendAndState(p.name, p.kcal, p.protein, p.carbs, p.fat, 'presetStatusNote');
+        });
+      });
+    }
+
+    function renderTrendCharts() {
+      const data = Array.isArray(liveState.trends) && liveState.trends.length >= 2 ? liveState.trends : DEFAULT_TRENDS;
+      const hrvSvg = document.getElementById('hrvRhrChart');
+      const wSvg = document.getElementById('weightChart');
+      if (!hrvSvg || !wSvg) return;
+
+      const buildLine = (vals, color, minVal, maxVal, h) => {
+        const valid = vals.map((v, i) => ({ v, i })).filter(x => x.v != null && !isNaN(x.v));
+        if (valid.length < 2) return '';
+        const span = Math.max(1, maxVal - minVal);
+        const pts = valid.map(x => {
+          const px = 14 + (x.i / Math.max(1, vals.length - 1)) * 292;
+          const py = (h - 14) - ((x.v - minVal) / span) * (h - 26);
+          return `${px.toFixed(1)},${py.toFixed(1)}`;
+        }).join(' ');
+        const last = valid[valid.length - 1];
+        const lx = 14 + (last.i / Math.max(1, vals.length - 1)) * 292;
+        const ly = (h - 14) - ((last.v - minVal) / span) * (h - 26);
+        return `<polyline fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />` +
+               `<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="${color}" />` +
+               `<text x="${Math.min(285, lx + 5).toFixed(1)}" y="${Math.max(12, ly - 4).toFixed(1)}" fill="${color}" font-size="10" font-weight="700">${last.v}</text>`;
+      };
+
+      const hrvs = data.map(d => d.hrv);
+      const rhrs = data.map(d => d.rhr);
+      const weights = data.map(d => d.weight);
+
+      hrvSvg.innerHTML =
+        buildLine(hrvs, '#34d399', 40, 90, 95) +
+        buildLine(rhrs, '#fbbf24', 40, 65, 95);
+
+      wSvg.innerHTML =
+        `<line x1="14" y1="64" x2="306" y2="64" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3,3" />` +
+        buildLine(weights, '#3b82f6', 76.5, 82.0, 80);
+    }
+
     function renderAll() {
       const t = I18N[currentLang];
       applyTranslations();
 
       document.getElementById('dateLabel').textContent = `SYNC • ${liveState.lastSyncedAt}`;
+      document.getElementById('ciWeightInput').value = liveState.weight;
 
-      // KPIs (Today)
       document.getElementById('kpiHrv').textContent = `${liveState.hrv} ms`;
       document.getElementById('kpiHrvSub').textContent = `30d: ${formatNum(liveState.hrv30d)} ms`;
       document.getElementById('kpiRhr').textContent = `${liveState.rhr} bpm`;
@@ -762,13 +982,11 @@
       document.getElementById('kpiSleep').textContent = `${formatNum(liveState.sleep)} h`;
       document.getElementById('kpiSleepSub').textContent = `${t.sleepScorePrefix} ${liveState.sleepScore} / 100`;
 
-      // PMC
       document.getElementById('pmcBadge').textContent = `TSB ${formatNum(liveState.tsb)} • ACWR ${formatNum(liveState.acwr, 2)}`;
       document.getElementById('pmcDetail').textContent = `CTL ${formatNum(liveState.ctl)} • ATL ${formatNum(liveState.atl)} • ${t.pmcZone}`;
       const acwrPct = Math.min(100, Math.max(10, Math.round((liveState.acwr / 1.5) * 100)));
       document.getElementById('acwrBar').style.width = `${acwrPct}%`;
 
-      // Energy & Macros
       const diffKcal = Math.round(liveState.intake - liveState.totalBurn);
       const energyBadge = document.getElementById('energyBadge');
       energyBadge.textContent = `${diffKcal >= 0 ? '+' : ''}${diffKcal} kcal`;
@@ -784,16 +1002,19 @@
       document.getElementById('kpiFat').textContent = `${formatNum(liveState.fat)} g`;
       document.getElementById('carbsBar').style.width = `${Math.min(100, Math.round((liveState.carbs / 360) * 100))}%`;
 
-      // Days left to VCM 2027
       const vcmDate = new Date('2027-04-18T09:00:00');
       const daysLeft = Math.max(0, Math.ceil((vcmDate - new Date()) / 86400000));
       const wksLeft = formatNum(daysLeft / 7, 1);
       document.getElementById('daysLeftBadge').textContent = `${daysLeft} ${t.daysUnit} (~${wksLeft} ${t.wksUnit})`;
 
       renderModeCard();
+      renderNutritionAdvice();
+      renderPresets();
       renderMeals();
       renderActivities();
+      renderTrendCharts();
       updatePace();
+      updateGelPlan();
     }
 
     function renderMeals() {
@@ -801,7 +1022,6 @@
       const totalBadge = document.getElementById('loggedMealsTotalBadge');
       if (!listEl) return;
 
-      // Keep badge synced with Energy Balance Intake (2712 kcal)
       totalBadge.textContent = `${Math.round(liveState.intake).toLocaleString('sk-SK')} kcal`;
 
       listEl.innerHTML = liveState.meals.map((m, idx) => `
@@ -815,7 +1035,7 @@
       `).join('');
 
       listEl.querySelectorAll('[data-del-meal]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const idx = Number(btn.dataset.delMeal);
           const removed = liveState.meals.splice(idx, 1)[0];
           if (removed) {
@@ -823,10 +1043,31 @@
             liveState.protein = Math.max(0, +(liveState.protein - cleanNum(removed.protein, 0)).toFixed(1));
             liveState.carbs = Math.max(0, +(liveState.carbs - cleanNum(removed.carbs, 0)).toFixed(1));
             liveState.fat = Math.max(0, +(liveState.fat - cleanNum(removed.fat, 0)).toFixed(1));
+            renderAll();
+
+            const url = localStorage.getItem('vcm_sheet_url') || '';
+            const key = localStorage.getItem('vcm_api_key') || '';
+            if (url && key && removed.rowIndex) {
+              fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'delete_food', key, rowIndex: removed.rowIndex })
+              }).catch(() => {});
+            }
           }
-          renderAll();
         });
       });
+    }
+
+    function getCurrentMondayStr() {
+      const now = new Date();
+      const day = now.getDay() === 0 ? 7 : now.getDay();
+      const mon = new Date(now);
+      mon.setDate(now.getDate() - (day - 1));
+      const y = mon.getFullYear();
+      const m = String(mon.getMonth() + 1).padStart(2, '0');
+      const d = String(mon.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
     function renderActivities() {
@@ -837,15 +1078,17 @@
       const sorted = [...liveState.activities]
         .filter(a => a && a.date && !isHeaderString(a.date, ['Date', 'Datum']))
         .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-        .slice(0, 6);
+        .slice(0, 8);
 
+      const mondayStr = getCurrentMondayStr();
       const weeklyRun = sorted
-        .filter(a => String(a.type).toLowerCase().includes('run') && String(a.date) >= '2026-11-30')
+        .filter(a => /run|beh/i.test(String(a.type)) && String(a.date).slice(0, 10) >= mondayStr)
         .reduce((acc, a) => acc + cleanNum(a.distance, 0), 0);
+
       document.getElementById('weeklyRunKm').textContent = `${formatNum(weeklyRun)} km`;
       document.getElementById('weeklyRunBar').style.width = `${Math.min(100, Math.max(4, Math.round((weeklyRun / 54) * 100)))}%`;
 
-      listEl.innerHTML = sorted.map(a => {
+      listEl.innerHTML = sorted.slice(0, 6).map(a => {
         const dParts = String(a.date).slice(0, 10).split('-');
         const shortDate = dParts.length === 3 ? `${dParts[2]}.${dParts[1]}.` : a.date;
         const distPart = cleanNum(a.distance, 0) > 0 ? `${formatNum(a.distance, 2)} km • ` : '';
@@ -865,7 +1108,6 @@
       }).join('');
     }
 
-    // --- 5. NAVIGATION, SEGMENTS & LANGUAGE SWITCH ---
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentLang = btn.dataset.lang;
@@ -892,7 +1134,7 @@
       });
     });
 
-    // --- 6. MARATHON PACE CALCULATOR ---
+    // --- KALKULÁTOR TEMPA ---
     const slider = document.getElementById('paceSlider');
     function updatePace() {
       const t = I18N[currentLang];
@@ -923,7 +1165,63 @@
     }
     slider.addEventListener('input', updatePace);
 
-    // --- 7. AI NUTRITION ESTIMATOR (EXPANDED LOCAL FOOD DATABASE + GEMINI BACKEND) ---
+    // --- GÉLOVÁ KALKULAČKA ---
+    function updateGelPlan() {
+      const dist = cleanNum(document.getElementById('gelDistInput').value, 24);
+      const paceStr = String(document.getElementById('gelPaceInput').value || '5:00').trim();
+      const targetGh = cleanNum(document.getElementById('gelTargetInput').value, 65);
+      const pParts = paceStr.split(':');
+      const paceMin = pParts.length === 2 ? (Number(pParts[0]) + Number(pParts[1]) / 60) : 5.0;
+      const totalMin = Math.round(dist * paceMin);
+      const totalHrs = totalMin / 60;
+      const totalCarbs = Math.round(totalHrs * targetGh);
+      const gels = Math.max(1, Math.round(totalCarbs / 40));
+      const intervalMin = Math.max(18, Math.round(totalMin / (gels + 0.5)));
+
+      document.getElementById('gelTotalBadge').textContent = `${gels} gély • ${gels * 40} g S`;
+      document.getElementById('gelPlanOutput').innerHTML =
+        `⏱️ Odhadovaný čas behu: <strong>${Math.floor(totalMin / 60)}h ${String(totalMin % 60).padStart(2, '0')}m</strong><br>` +
+        `⚡ Dávkovanie: <strong>1× SIS Beta Fuel (40 g)</strong> každých <strong>${intervalMin} min</strong> + 500 ml vody/elektrolytov na hodinu.`;
+    }
+    ['gelDistInput', 'gelPaceInput', 'gelTargetInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateGelPlan);
+    });
+
+    // --- RANNÝ CHECK-IN SAVE ---
+    document.getElementById('saveCheckinBtn').addEventListener('click', async () => {
+      const w = cleanNum(document.getElementById('ciWeightInput').value, liveState.weight);
+      const legs = document.getElementById('ciLegsSelect').value;
+      const ach = document.getElementById('ciAchillesSelect').value;
+      const noteEl = document.getElementById('checkinNote');
+
+      liveState.weight = w;
+      renderAll();
+      noteEl.style.color = '#fbbf24';
+      noteEl.textContent = 'Ukladám check-in...';
+
+      const url = localStorage.getItem('vcm_sheet_url') || '';
+      const key = localStorage.getItem('vcm_api_key') || '';
+      if (!url || !key) {
+        noteEl.style.color = '#34d399';
+        noteEl.textContent = `✓ Lokálne uložené (${w} kg, ${legs})`;
+        return;
+      }
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'morning_checkin', key, weight: w, legsFeel: legs, achilles: ach })
+        });
+        noteEl.style.color = '#34d399';
+        noteEl.textContent = `✓ Zapísané do Energy_Balance (${w} kg • ${legs})`;
+      } catch (e) {
+        noteEl.style.color = '#f87171';
+        noteEl.textContent = 'Chyba pri zápise do tabuľky';
+      }
+    });
+
+    // --- AI ODHAD & UKLADANIE JEDÁL DO SHEETS ---
     const aiPhotoInput = document.getElementById('aiMealPhoto');
     let selectedPhotoBase64 = null;
 
@@ -944,61 +1242,24 @@
       const gMatch = q.match(/(\d+(?:[.,]\d+)?)\s*(g|ml|ks|x)/);
       const qty = gMatch ? parseFloat(gMatch[1].replace(',', '.')) : 100;
 
-      // Alpengut / Lactose-free milk
-      if (q.includes('milk') || q.includes('mlieko') || q.includes('milch') || q.includes('lactofree') || q.includes('lacto free')) {
-        return {
-          name: `Alpengut Lactofree Mlieko (${qty} ml)`,
-          kcal: Math.round(qty * 0.47),
-          protein: +(qty * 0.034).toFixed(1),
-          carbs: +(qty * 0.048).toFixed(1),
-          fat: +(qty * 0.015).toFixed(1)
-        };
+      if (q.includes('milk') || q.includes('mlieko') || q.includes('milch') || q.includes('lactofree')) {
+        return { name: `Alpengut / Nöm Lactofree Mlieko (${qty} ml)`, kcal: Math.round(qty * 0.48), protein: +(qty * 0.035).toFixed(1), carbs: +(qty * 0.049).toFixed(1), fat: +(qty * 0.016).toFixed(1) };
       }
-      // Skyr
       if (q.includes('skyr')) {
-        return { name: `Lidl Skyr Natur (${qty} g)`, kcal: Math.round(qty * 0.62), protein: +(qty * 0.11).toFixed(1), carbs: +(qty * 0.04).toFixed(1), fat: +(qty * 0.002).toFixed(1) };
+        return { name: `Milbona Skyr Natur (${qty} g)`, kcal: Math.round(qty * 0.62), protein: +(qty * 0.11).toFixed(1), carbs: +(qty * 0.04).toFixed(1), fat: +(qty * 0.002).toFixed(1) };
       }
-      // Yogurt / Jogurt
-      if (q.includes('jogurt') || q.includes('yogurt') || q.includes('milbona')) {
-        return { name: `Grécky / Biely jogurt (${qty} g)`, kcal: Math.round(qty * 0.72), protein: +(qty * 0.045).toFixed(1), carbs: +(qty * 0.065).toFixed(1), fat: +(qty * 0.032).toFixed(1) };
-      }
-      // Cottage cheese
       if (q.includes('cottage')) {
         return { name: `Lidl Cottage Cheese (${qty} g)`, kcal: Math.round(qty * 0.97), protein: +(qty * 0.11).toFixed(1), carbs: +(qty * 0.03).toFixed(1), fat: +(qty * 0.045).toFixed(1) };
       }
-      // Kefir
       if (q.includes('kefir') || q.includes('kefír')) {
         return { name: `Alpengut Kefir Natur (${qty} ml)`, kcal: Math.round(qty * 0.46), protein: +(qty * 0.034).toFixed(1), carbs: +(qty * 0.04).toFixed(1), fat: +(qty * 0.015).toFixed(1) };
       }
-      // Blueberries / Cucoriedky
-      if (q.includes('cucoriedk') || q.includes('čučoriedk') || q.includes('blueberr')) {
-        return { name: `Čučoriedky (${qty} g)`, kcal: Math.round(qty * 0.57), protein: +(qty * 0.007).toFixed(1), carbs: +(qty * 0.145).toFixed(1), fat: +(qty * 0.003).toFixed(1) };
-      }
-      // Banana
       if (q.includes('banan') || q.includes('banán')) {
         const g = qty <= 5 ? qty * 115 : qty;
         return { name: `Banán (${g} g)`, kcal: Math.round(g * 0.89), protein: +(g * 0.011).toFixed(1), carbs: +(g * 0.228).toFixed(1), fat: +(g * 0.003).toFixed(1) };
       }
-      // Eggs / Vajcia
-      if (q.includes('vajc') || q.includes('vajec') || q.includes('egg')) {
-        const count = qty <= 10 ? qty : Math.max(1, Math.round(qty / 60));
-        return { name: `Vajcia (${count} ks)`, kcal: count * 78, protein: +(count * 6.3).toFixed(1), carbs: +(count * 0.6).toFixed(1), fat: +(count * 5.3).toFixed(1) };
-      }
-      // Bread / Fladenbrot / Sauerteigbrot
-      if (q.includes('fladenbrot') || q.includes('chlieb') || q.includes('brot') || q.includes('pecivo')) {
-        return { name: `Pečivo / Chlieb (${qty} g)`, kcal: Math.round(qty * 2.55), protein: +(qty * 0.085).toFixed(1), carbs: +(qty * 0.50).toFixed(1), fat: +(qty * 0.015).toFixed(1) };
-      }
-      // Oats / Vlocky
-      if (q.includes('vlock') || q.includes('vločk') || q.includes('oat') || q.includes('hafer')) {
-        return { name: `Ovsené vločky (${qty} g)`, kcal: Math.round(qty * 3.70), protein: +(qty * 0.13).toFixed(1), carbs: +(qty * 0.60).toFixed(1), fat: +(qty * 0.07).toFixed(1) };
-      }
-      // Whey / Protein
       if (q.includes('protein') || q.includes('whey')) {
-        return { name: `Iso Whey Protein (${qty} g)`, kcal: Math.round(qty * 3.83), protein: +(qty * 0.80).toFixed(1), carbs: +(qty * 0.05).toFixed(1), fat: +(qty * 0.033).toFixed(1) };
-      }
-      // Powidl / Jam / Lekvar
-      if (q.includes('powidl') || q.includes('lekvar') || q.includes('lekvár') || q.includes('jam')) {
-        return { name: `Powidl slivkový lekvár (${qty} g)`, kcal: Math.round(qty * 2.00), protein: +(qty * 0.007).toFixed(1), carbs: +(qty * 0.483).toFixed(1), fat: +(qty * 0.003).toFixed(1) };
+        return { name: `BioTechUSA Iso Whey Zero (${qty} g)`, kcal: Math.round(qty * 3.83), protein: +(qty * 0.80).toFixed(1), carbs: +(qty * 0.05).toFixed(1), fat: +(qty * 0.033).toFixed(1) };
       }
       return null;
     }
@@ -1010,7 +1271,8 @@
 
       const url = localStorage.getItem('vcm_sheet_url') || '';
       const key = localStorage.getItem('vcm_api_key') || '';
-      noteEl.textContent = 'Gemini...';
+      noteEl.style.color = '#fbbf24';
+      noteEl.textContent = 'Gemini analyzuje...';
 
       try {
         if (!url || !key) throw new Error('NO_BACKEND');
@@ -1020,7 +1282,8 @@
           body: JSON.stringify({
             action: 'estimateMeal',
             key,
-            prompt: promptText || 'Estimate meal name, weight and macros from photo.',
+            lang: currentLang,
+            prompt: promptText || 'Odhadni názov jedla, gramáž a makrá z fotky.',
             imageBase64: selectedPhotoBase64 || null
           })
         });
@@ -1028,13 +1291,13 @@
         const est = data.estimate || data;
         if (!est || est.kcal == null) throw new Error(data.error || 'EMPTY');
 
-        document.getElementById('mealNameInput').value = est.name || promptText || 'Meal';
+        document.getElementById('mealNameInput').value = est.name || promptText || 'Jedlo';
         document.getElementById('mealKcalInput').value = Math.round(cleanNum(est.kcal, 0));
         document.getElementById('mealProtInput').value = cleanNum(est.protein, 0);
         document.getElementById('mealCarbsInput').value = cleanNum(est.carbs, 0);
         document.getElementById('mealFatInput').value = cleanNum(est.fat, 0);
         noteEl.style.color = '#34d399';
-        noteEl.textContent = '✓ OK';
+        noteEl.textContent = `✓ Odhad pripravený${est.notes ? ' (' + est.notes + ')' : ''}`;
       } catch (err) {
         const fallback = localQuickEstimate(promptText);
         if (fallback) {
@@ -1047,10 +1310,47 @@
           noteEl.textContent = '✓ Lokálny odhad pripravený';
         } else {
           noteEl.style.color = '#fbbf24';
-          noteEl.textContent = 'Zadaj potravinu + gramáž (napr. "100 g mlieko", "150 g skyr")';
+          noteEl.textContent = 'Zadaj potravinu + gramáž (napr. "160 g skyr", "260 ml mlieko")';
         }
       }
     });
+
+    async function saveMealToBackendAndState(name, kcal, protein, carbs, fat, statusElId = 'aiStatusNote') {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      liveState.meals.unshift({ time: hhmm, name, kcal, protein, carbs, fat });
+      liveState.intake = Math.round(liveState.intake + kcal);
+      liveState.protein = +(liveState.protein + protein).toFixed(1);
+      liveState.carbs = +(liveState.carbs + carbs).toFixed(1);
+      liveState.fat = +(liveState.fat + fat).toFixed(1);
+      renderAll();
+
+      const statusEl = document.getElementById(statusElId);
+      const url = localStorage.getItem('vcm_sheet_url') || '';
+      const key = localStorage.getItem('vcm_api_key') || '';
+      if (!url || !key) return;
+
+      if (statusEl) {
+        statusEl.style.color = '#fbbf24';
+        statusEl.textContent = 'Zapisujem do Google Sheets...';
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'log_food', key, name, kcal, protein, carbs, fat })
+        });
+        if (statusEl) {
+          statusEl.style.color = '#34d399';
+          statusEl.textContent = `✓ Zapísané do Food_Log (${kcal} kcal)`;
+        }
+      } catch (e) {
+        if (statusEl) {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = 'Chyba pri zápise do tabuľky';
+        }
+      }
+    }
 
     document.getElementById('saveMealBtn').addEventListener('click', () => {
       const name = document.getElementById('mealNameInput').value.trim();
@@ -1059,15 +1359,7 @@
       const carbs = cleanNum(document.getElementById('mealCarbsInput').value, 0);
       const fat = cleanNum(document.getElementById('mealFatInput').value, 0);
       if (!name || kcal <= 0) return;
-
-      const now = new Date();
-      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      liveState.meals.push({ time: hhmm, name, kcal, protein, carbs, fat });
-      liveState.intake = Math.round(liveState.intake + kcal);
-      liveState.protein = +(liveState.protein + protein).toFixed(1);
-      liveState.carbs = +(liveState.carbs + carbs).toFixed(1);
-      liveState.fat = +(liveState.fat + fat).toFixed(1);
-      renderAll();
+      saveMealToBackendAndState(name, kcal, protein, carbs, fat, 'aiStatusNote');
     });
 
     document.getElementById('clearMealBtn').addEventListener('click', () => {
@@ -1079,7 +1371,7 @@
       document.getElementById('aiStatusNote').textContent = '';
     });
 
-    // --- 8. LIVE SHEETS FETCH + SMART MERGE (IGNORES BROKEN/STALE ACTIVITY ROWS) ---
+    // --- LIVE SHEETS FETCH + OKAMŽITÝ SYNC (?refresh=1) ---
     function applyLiveData(d, stampNow = false) {
       if (!d) return;
 
@@ -1106,25 +1398,30 @@
 
       if (d.energy) {
         const E = d.energy;
+        liveState.targetIntake = cleanNum(E.targetIntake, liveState.targetIntake);
         liveState.intake = cleanNum(E.intake, liveState.intake);
         liveState.totalBurn = cleanNum(E.totalBurn, liveState.totalBurn);
         liveState.protein = cleanNum(E.protein, liveState.protein);
         liveState.carbs = cleanNum(E.carbs, liveState.carbs);
         liveState.fat = cleanNum(E.fat, liveState.fat);
+        if (cleanNum(E.weight, 0) > 40) liveState.weight = cleanNum(E.weight, liveState.weight);
       }
 
-      if (Array.isArray(d.meals) && d.meals.length > 0) {
+      if (Array.isArray(d.trends) && d.trends.length >= 2) {
+        liveState.trends = d.trends;
+      }
+
+      if (Array.isArray(d.meals)) {
         const validMeals = d.meals.filter(m => m && m.name && !isHeaderString(m.name, ['Meal', 'Jedlo', 'Name']));
-        if (validMeals.length > 0) {
-          liveState.meals = validMeals.map(m => ({
-            time: m.time || '',
-            name: m.name,
-            kcal: cleanNum(m.kcal, 0),
-            protein: cleanNum(m.protein, 0),
-            carbs: cleanNum(m.carbs, 0),
-            fat: cleanNum(m.fat, 0)
-          }));
-        }
+        liveState.meals = validMeals.map(m => ({
+          rowIndex: m.rowIndex || null,
+          time: m.time || '',
+          name: m.name,
+          kcal: cleanNum(m.kcal, 0),
+          protein: cleanNum(m.protein, 0),
+          carbs: cleanNum(m.carbs, 0),
+          fat: cleanNum(m.fat, 0)
+        }));
       }
 
       if (Array.isArray(d.activities) && d.activities.length > 0) {
@@ -1139,7 +1436,6 @@
             avgHr: cleanNum(a.avgHr, 0),
             tss: cleanNum(a.tss, 0)
           }))
-          // Reject stale/shifted rows that lack duration AND HR
           .filter(a => a.tss >= 0 && a.tss < 500 && (a.duration > 0 || a.avgHr > 40));
 
         if (validActs.length > 0) {
@@ -1159,15 +1455,16 @@
     const clearCredsBtn = document.getElementById('clearCredsBtn');
     const sourceText = document.getElementById('sourceText');
 
-    async function fetchLiveData(url, key) {
+    async function fetchLiveData(url, key, forceSync = false) {
       if (!url || !key) return;
-      sourceText.textContent = 'Sync...';
+      sourceText.textContent = forceSync ? 'Garmin Sync...' : 'Sync...';
       try {
-        const endpoint = `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`;
+        const sep = url.includes('?') ? '&' : '?';
+        const endpoint = `${url}${sep}key=${encodeURIComponent(key)}${forceSync ? '&refresh=1' : ''}`;
         const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        localStorage.setItem('vcm_live_cache_v4', JSON.stringify(data));
+        localStorage.setItem('vcm_live_cache_v5', JSON.stringify(data));
         applyLiveData(data, true);
         sourceText.textContent = 'Sheets Live • Secure';
       } catch (e) {
@@ -1177,7 +1474,7 @@
 
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem('vcm_live_cache_v4');
+    const cachedJson = localStorage.getItem('vcm_live_cache_v5');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson), false); } catch (e) { renderAll(); }
     } else {
@@ -1187,13 +1484,13 @@
     if (savedUrl && savedKey) {
       urlInput.value = savedUrl;
       keyInput.value = savedKey;
-      fetchLiveData(savedUrl, savedKey);
+      fetchLiveData(savedUrl, savedKey, false);
     }
 
     syncBtn.addEventListener('click', () => configPanel.classList.toggle('open'));
     refreshBtn.addEventListener('click', () => {
       if (urlInput.value && keyInput.value) {
-        fetchLiveData(urlInput.value.trim(), keyInput.value.trim());
+        fetchLiveData(urlInput.value.trim(), keyInput.value.trim(), true);
       } else {
         liveState.lastSyncedAt = formatSyncTimestamp(new Date());
         localStorage.setItem('vcm_last_sync_ts', liveState.lastSyncedAt);
@@ -1206,14 +1503,14 @@
       const key = keyInput.value.trim();
       localStorage.setItem('vcm_sheet_url', url);
       localStorage.setItem('vcm_api_key', key);
-      await fetchLiveData(url, key);
+      await fetchLiveData(url, key, true);
       configPanel.classList.remove('open');
     });
 
     clearCredsBtn.addEventListener('click', () => {
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
-      localStorage.removeItem('vcm_live_cache_v4');
+      localStorage.removeItem('vcm_live_cache_v5');
       localStorage.removeItem('vcm_last_sync_ts');
       urlInput.value = '';
       keyInput.value = '';
