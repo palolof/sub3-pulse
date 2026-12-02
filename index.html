@@ -263,7 +263,7 @@
          ====================================================================== -->
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SYNC • 02. 12. 2026 21:36</div>
+        <div class="eyebrow" id="dateLabel">SYNC • 02. 12. 2026 22:20</div>
         <h1>Sub-3 Pulse</h1>
       </div>
       <div class="top-actions">
@@ -339,7 +339,7 @@
         </div>
       </div>
 
-      <!-- Karta 1.2: Ranný 15s Check-in (Dnešný plán + Nohy + Achilovka) -->
+      <!-- Karta 1.2: Ranný 15s Check-in (Subjektívny stav: Energia + Nohy + Achilovka) -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="checkinHeader">Ranný 15s Check-in</span>
@@ -347,13 +347,12 @@
         </div>
         <div class="form-grid-3">
           <div>
-            <label class="field-label" for="ciPlanSelect" data-i18n="ciPlan">Dnešný plán</label>
-            <select class="select-input" id="ciPlanSelect">
-              <option value="2650|Z2 / Ľahký beh" selected>Z2 / Ľahký beh</option>
-              <option value="2900|Kvalita / Sub-T">Kvalita / Sub-T</option>
-              <option value="3150|Dlhý beh (20+ km)">Dlhý beh</option>
-              <option value="2600|Suito / McFit">Suito / McFit</option>
-              <option value="2400|Voľno (Rest)">Voľno (Rest)</option>
+            <label class="field-label" for="ciEnergySelect" data-i18n="ciEnergy">Ranná energia</label>
+            <select class="select-input" id="ciEnergySelect">
+              <option value="Vysoká (5/5)">Vysoká (5/5)</option>
+              <option value="Dobrá (4/5)" selected>Dobrá (4/5)</option>
+              <option value="Priemerná (3/5)">Priemerná (3/5)</option>
+              <option value="Nízka (2/5)">Nízka (2/5)</option>
             </select>
           </div>
           <div>
@@ -671,7 +670,7 @@
         sleepLabel: 'Spánok',
         sleepScorePrefix: 'Skóre',
         checkinHeader: 'Ranný 15s Check-in',
-        ciPlan: 'Dnešný plán',
+        ciEnergy: 'Ranná energia',
         ciLegs: 'Nohy',
         ciAchilles: 'Achilovka',
         ciSaveBtn: '✓ Zapísať ranný check-in',
@@ -734,7 +733,7 @@
         sleepLabel: 'Schlaf',
         sleepScorePrefix: 'Score',
         checkinHeader: 'Morgen 15s Check-in',
-        ciPlan: 'Tagesplan',
+        ciEnergy: 'Morgenenergie',
         ciLegs: 'Beine',
         ciAchilles: 'Achillessehne',
         ciSaveBtn: '✓ Morgen-Check-in speichern',
@@ -797,7 +796,7 @@
         sleepLabel: 'Sleep',
         sleepScorePrefix: 'Sleep Score',
         checkinHeader: 'Morning 15s Check-in',
-        ciPlan: "Today's Plan",
+        ciEnergy: 'Morning Energy',
         ciLegs: 'Legs',
         ciAchilles: 'Achilles',
         ciSaveBtn: '✓ Save Morning Check-in',
@@ -997,6 +996,7 @@
       protein: 144.4,
       carbs: 332.0,
       fat: 101.9,
+      checkinEnergy: 'Dobrá (4/5)',
       checkinLegs: 'OK (4/5)',
       checkinAchilles: '0/10 OK',
       trends: [...DEFAULT_TRENDS],
@@ -1019,7 +1019,7 @@
     let currentMode = 'auto';
 
     /* ========================================================================
-       E. VÝPOČET VŠETKÝCH 3 HORNÝCH REŽIMOV Z REÁLNYCH DÁT
+       E. VÝPOČET VŠETKÝCH 3 HORNÝCH REŽIMOV Z REÁLNYCH DÁT + SUBJEKTÍVNEHO CHECK-INU
        ======================================================================== */
     function renderModeCard() {
       const badgeEl = document.getElementById('statusBadge');
@@ -1032,9 +1032,11 @@
       const rhrDelta = +(liveState.rhr - liveState.rhr30d).toFixed(1);
       const achillesPain = liveState.checkinAchilles.startsWith('3+');
       const legsTired = liveState.checkinLegs.startsWith('Unavené') || liveState.checkinLegs.startsWith('Ťažké');
+      const lowEnergy = liveState.checkinEnergy.startsWith('Nízka');
+      const highEnergy = liveState.checkinEnergy.startsWith('Vysoká');
 
       if (currentMode === 'auto') {
-        // 1. Reálny denný verdikt (kombinuje HRV, RHR, spánok a check-in)
+        // 1. Reálny denný verdikt (kombinuje HRV, RHR, spánok a ranný check-in)
         let score = 78;
         if (hrvRatio >= 1.05) score += 8;
         else if (hrvRatio < 0.90) score -= 12;
@@ -1042,29 +1044,32 @@
         else if (rhrDelta >= 3.0) score -= 12;
         if (liveState.sleep >= 7.5) score += 4;
         else if (liveState.sleep < 6.2) score -= 6;
+        if (highEnergy) score += 3;
+        if (lowEnergy) score -= 10;
         if (achillesPain) score -= 18;
         else if (legsTired) score -= 8;
         score = Math.min(98, Math.max(42, Math.round(score)));
 
-        const isCaution = score < 70 || achillesPain;
+        const isCaution = score < 70 || achillesPain || lowEnergy;
         badgeEl.className = isCaution ? 'badge-amber' : 'badge-green';
         badgeEl.textContent = achillesPain
           ? 'Pozor • Šetriť achilovku'
-          : (score >= 82 ? 'Zelená • Plný tréning' : 'Zelená • Z2 / Z1 Flush');
+          : (lowEnergy ? 'Pozor • Znížiť intenzitu' : (score >= 82 ? 'Zelená • Plný tréning' : 'Zelená • Z2 / Z1 Flush'));
         scoreEl.textContent = score;
         ringEl.style.background = `conic-gradient(${isCaution ? 'var(--amber)' : 'var(--green)'} 0% ${score}%, var(--surface-2) ${score}% 100%)`;
         titleEl.textContent = achillesPain
           ? 'Alternatíva: Elite Suito / Core'
-          : (score >= 82 ? 'Výborná regenerácia • Kvalita' : 'Stabilná forma • Z2 / Core');
+          : (lowEnergy ? 'Ľahký Z1/Z2 deň • Regenerácia' : (score >= 82 ? 'Výborná regenerácia • Kvalita' : 'Stabilná forma • Z2 / Core'));
         descEl.textContent = `HRV ${liveState.hrv} ms (30d: ${formatNum(liveState.hrv30d)} ms), RHR ${liveState.rhr} bpm (${rhrDelta >= 0 ? '+' : ''}${formatNum(rhrDelta)} bpm) a spánok ${formatNum(liveState.sleep)} h.`;
       } else if (currentMode === 'recovery') {
-        // 2. Reálna analýza únavy & ACWR (žiadna statická simulácia)
+        // 2. Reálna analýza únavy & ACWR
         let recScore = 80;
         if (rhrDelta <= 0) recScore += 10;
         else recScore -= Math.round(rhrDelta * 4);
         if (liveState.acwr > 1.30) recScore -= 15;
         else if (liveState.acwr >= 0.85 && liveState.acwr <= 1.25) recScore += 5;
         if (liveState.tsb < -18) recScore -= 10;
+        if (lowEnergy || legsTired) recScore -= 8;
         recScore = Math.min(98, Math.max(35, recScore));
 
         const highFatigue = recScore < 68;
@@ -1075,7 +1080,7 @@
         titleEl.textContent = highFatigue ? 'Zvýšená akútna únava' : 'Nízka autonómna únava';
         descEl.textContent = `TSB je ${formatNum(liveState.tsb)} a kľudový tep je ${rhrDelta <= 0 ? 'o ' + formatNum(Math.abs(rhrDelta)) + ' bpm nižšie' : 'o ' + formatNum(rhrDelta) + ' bpm vyššie'} než 30-dňový priemer (${formatNum(liveState.rhr30d)} bpm).`;
       } else {
-        // 3. Reálny index pripravenosti na Sub-3:00 (CTL + váha k 77 kg + týždenný objem)
+        // 3. Reálny index pripravenosti na Sub-3:00
         const ctlPts = Math.min(35, (liveState.ctl / 68) * 35);
         const weightDiff = Math.max(0, liveState.weight - 77.0);
         const weightPts = Math.max(10, 35 - weightDiff * 5);
@@ -1118,7 +1123,6 @@
         tsbSubEl.textContent = 'Hlboká únava';
       }
 
-      // Pozícia ukazovateľa na stupnici 0.50 až 1.60 (rozpätie 1.10)
       const pct = Math.min(98, Math.max(2, ((acwr - 0.50) / 1.10) * 100));
       const marker = document.getElementById('acwrMarker');
       marker.style.left = `${pct.toFixed(1)}%`;
@@ -1148,7 +1152,6 @@
       const wksLeft = Math.max(1, Math.ceil(daysLeft / 7));
       document.getElementById('daysLeftBadge').textContent = `${daysLeft} ${t.daysUnit} (~${formatNum(daysLeft / 7, 1)} ${t.wksUnit})`;
 
-      // Výpočet aktuálneho týždňa v rámci 20-týždňového plánu (ak je do pretekov viac než 20 týždňov, zobrazí prípravný blok 1)
       const currentWeek = wksLeft > 20 ? 2 : (21 - wksLeft);
       let blockNum = 1;
       let blockTitle = 'Blok 1 — Aeróbna báza & Sub-T';
@@ -1181,7 +1184,6 @@
         pill.classList.toggle('active', Number(pill.dataset.block) === blockNum);
       });
 
-      // Živé vyhodnotenie 4 pilierov z reálnych behov
       const runs = liveState.activities.filter(a => /run|beh/i.test(String(a.type)));
       const mondayStr = getCurrentMondayStr();
       const thisWeekRuns = runs.filter(a => String(a.date).slice(0, 10) >= mondayStr);
@@ -1190,7 +1192,6 @@
       document.getElementById('weeklyRunKm').textContent = `${formatNum(weeklyKm)} km`;
       document.getElementById('weeklyRunBar').style.width = `${Math.min(100, Math.max(4, Math.round((weeklyKm / 54) * 100)))}%`;
 
-      // Pilier 2: Posledný beh s nameraným decouplingom
       const runWithDec = runs.find(r => r.decoupling != null && !isNaN(r.decoupling));
       const decVal = runWithDec ? Number(runWithDec.decoupling) : 3.8;
       document.getElementById('liveDecouplingVal').textContent = `${formatNum(decVal)} %`;
@@ -1198,12 +1199,10 @@
       decBar.style.width = `${Math.min(100, Math.max(20, Math.round((1 - decVal / 10) * 100)))}%`;
       decBar.className = decVal <= 5.0 ? 'bar-fill' : 'bar-fill amber';
 
-      // Pilier 3: Kvalita / Sub-T v tomto týždni
       const hasQualityThisWeek = thisWeekRuns.some(r => /sub-t|trsh|tempo|interval|prah/i.test(r.name) || cleanNum(r.tss, 0) >= 55);
       document.getElementById('liveSubTStatus').textContent = hasQualityThisWeek ? 'Splnené ✅' : 'Plánované ⏳';
       document.getElementById('subTBar').style.width = hasQualityThisWeek ? '100%' : '30%';
 
-      // Pilier 4: Najdlhší beh za posledných 14 dní
       const longestKm = runs.reduce((max, r) => Math.max(max, cleanNum(r.distance, 0)), 0);
       document.getElementById('liveLongRunVal').textContent = `${formatNum(longestKm)} km`;
       document.getElementById('longRunBar').style.width = `${Math.min(100, Math.round((longestKm / 20) * 100))}%`;
@@ -1233,10 +1232,8 @@
           const p = FLEX_PRESETS[Number(btn.dataset.presetIdx)];
           if (!p) return;
           if (!p.variable) {
-            // Pevná položka (káva, proteínový shake) sa uloží okamžite na 1 ťuknutie
             saveMealToBackendAndState(p.fullName, p.kcal, p.protein, p.carbs, p.fat, 'presetStatusNote');
           } else {
-            // Variabilná položka (Skyr, Cottage, Kefír, Vločky) otvorí rýchly volič gramáže
             activePreset = p;
             openGramDrawer(p);
             renderPresets();
@@ -1315,7 +1312,6 @@
       const getX = (i) => padL + (i / Math.max(1, data.length - 1)) * plotW;
       const getY = (v) => padT + plotH - ((Math.min(maxV, Math.max(minV, v)) - minV) / (maxV - minV)) * plotH;
 
-      // 1. Vodorovný raster + popis osi Y (45, 65, 85)
       let gridHtml = '';
       [45, 65, 85].forEach(val => {
         const y = getY(val).toFixed(1);
@@ -1323,7 +1319,6 @@
         gridHtml += `<text x="2" y="${Number(y) + 3}" fill="#9ca3af" font-size="9">${val}</text>`;
       });
 
-      // 2. Zvislé vodiace čiary + dátumy na osi X
       const step = Math.max(1, Math.floor(data.length / 4));
       data.forEach((d, i) => {
         const x = getX(i).toFixed(1);
@@ -1333,7 +1328,6 @@
         }
       });
 
-      // 3. Krivky HRV (zelená) a RHR (žltá)
       const hrvPts = data.map((d, i) => d.hrv ? `${getX(i).toFixed(1)},${getY(d.hrv).toFixed(1)}` : null).filter(Boolean).join(' ');
       const rhrPts = data.map((d, i) => d.rhr ? `${getX(i).toFixed(1)},${getY(d.rhr).toFixed(1)}` : null).filter(Boolean).join(' ');
 
@@ -1352,7 +1346,6 @@
       const last = data[lastIdx];
       readout.textContent = `${last.date}: HRV ${last.hrv || '–'} ms • RHR ${last.rhr || '–'} bpm`;
 
-      // Interaktívny zameriavač pri prechode myšou alebo prstom
       const handleMove = (clientX) => {
         const rect = svg.getBoundingClientRect();
         const relX = ((clientX - rect.left) / rect.width) * W;
@@ -1522,7 +1515,6 @@
         </div>
       `).join('');
 
-      // Ochrana pred nechceným zmazaním jedla (potvrdzovacie okno)
       listEl.querySelectorAll('[data-del-meal]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const idx = Number(btn.dataset.delMeal);
@@ -1610,7 +1602,6 @@
         const targetId = btn.dataset.target;
         document.getElementById(targetId).classList.add('active');
 
-        // Horný prepínač režimov je aktívny a viditeľný iba na obrazovke "Dnes"
         document.getElementById('modeBar').classList.toggle('hidden', targetId !== 'view-today');
       });
     });
@@ -1679,17 +1670,15 @@
     });
 
     /* ========================================================================
-       M. RANNÝ CHECK-IN (ZÁPIS PLÁNU DŇA, CIELENÝCH KCAL, NÔH A ACHILOVKY)
+       M. RANNÝ CHECK-IN (SUBJEKTÍVNY STAV: ENERGIA + NOHY + ACHILOVKA)
        ======================================================================== */
     document.getElementById('saveCheckinBtn').addEventListener('click', async () => {
-      const planRaw = document.getElementById('ciPlanSelect').value.split('|');
-      const targetKcal = Number(planRaw[0]) || 2650;
-      const dayType = planRaw[1] || 'Z2 / Ľahký beh';
+      const energy = document.getElementById('ciEnergySelect').value;
       const legs = document.getElementById('ciLegsSelect').value;
       const ach = document.getElementById('ciAchillesSelect').value;
       const noteEl = document.getElementById('checkinNote');
 
-      liveState.targetIntake = targetKcal;
+      liveState.checkinEnergy = energy;
       liveState.checkinLegs = legs;
       liveState.checkinAchilles = ach;
       renderAll();
@@ -1701,7 +1690,7 @@
       const key = localStorage.getItem('vcm_api_key') || '';
       if (!url || !key) {
         noteEl.style.color = '#34d399';
-        noteEl.textContent = `✓ Lokálne uložené (${dayType}, cieľ ${targetKcal} kcal)`;
+        noteEl.textContent = `✓ Lokálne uložené (Energia: ${energy} • Nohy: ${legs})`;
         return;
       }
 
@@ -1709,10 +1698,10 @@
         await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'morning_checkin', key, dayType, targetIntake: targetKcal, legsFeel: legs, achilles: ach })
+          body: JSON.stringify({ action: 'morning_checkin', key, energyFeel: energy, legsFeel: legs, achilles: ach })
         });
         noteEl.style.color = '#34d399';
-        noteEl.textContent = `✓ Zapísané do Energy_Balance (${dayType} • cieľ ${targetKcal} kcal)`;
+        noteEl.textContent = `✓ Zapísané do Energy_Balance (Energia: ${energy} • Nohy: ${legs})`;
       } catch (e) {
         noteEl.style.color = '#f87171';
         noteEl.textContent = 'Chyba pri zápise do tabuľky';
@@ -1969,7 +1958,7 @@
         const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        localStorage.setItem('vcm_live_cache_v6', JSON.stringify(data));
+        localStorage.setItem('vcm_live_cache_v6_1', JSON.stringify(data));
         applyLiveData(data, true);
         sourceText.textContent = 'Sheets Live • Secure';
       } catch (e) {
@@ -1979,7 +1968,7 @@
 
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem('vcm_live_cache_v6');
+    const cachedJson = localStorage.getItem('vcm_live_cache_v6_1');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson), false); } catch (e) { renderAll(); }
     } else {
@@ -2015,7 +2004,7 @@
     clearCredsBtn.addEventListener('click', () => {
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
-      localStorage.removeItem('vcm_live_cache_v6');
+      localStorage.removeItem('vcm_live_cache_v6_1');
       localStorage.removeItem('vcm_last_sync_ts');
       urlInput.value = '';
       keyInput.value = '';
