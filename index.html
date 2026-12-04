@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Sub-3 Pulse" />
   <meta name="theme-color" content="#0b0e11" />
   <link rel="manifest" href="manifest.json" />
-  <title>Sub-3 Pulse — VCM 2027 (v7.0)</title>
+  <title>Sub-3 Pulse — VCM 2027 (v7.1)</title>
   <style>
     /* ========================================================================
        1. FAREBNÉ PREMENNÉ A ZÁKLADNÝ RESET PRE IOS / PWA
@@ -120,7 +120,39 @@
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* ========================================================================
-       5. ZÓNOVÝ TEPLOMER ACWR A PROGRESS BARY
+       5. ADAPTÍVNY PLÁN TRÉNINGOV (7 DNÍ)
+       ======================================================================== */
+    .tier-switch {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 11px; padding: 3px; margin-bottom: 10px;
+    }
+    .tier-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 6px 4px; border-radius: 8px; cursor: pointer;
+    }
+    .tier-btn.active { background: var(--green-soft); color: #34d399; }
+    .tier-btn.active.amber { background: var(--amber-soft); color: #fbbf24; }
+    .tier-btn.active.red { background: var(--red-soft); color: #f87171; }
+    .today-workout-box {
+      background: var(--surface-2); border-left: 3px solid var(--green);
+      border-radius: 12px; padding: 12px;
+    }
+    .workout-day-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #34d399; }
+    .workout-main-text { font-size: 14px; font-weight: 600; color: #f3f4f6; margin-top: 4px; }
+    .workout-sub-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .upcoming-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .upcoming-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px;
+    }
+    .upcoming-date { font-size: 11px; font-weight: 700; color: #93c5fd; min-width: 78px; flex-shrink: 0; }
+    .upcoming-desc { font-size: 12px; color: #e5e7eb; flex: 1; }
+    .upcoming-kcal { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+    /* ========================================================================
+       6. ZÓNOVÝ TEPLOMER ACWR A PROGRESS BARY
        ======================================================================== */
     .bar-track { position: relative; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
     .bar-fill { height: 100%; border-radius: 999px; background: var(--green); transition: width 0.25s ease; }
@@ -143,7 +175,7 @@
     .acwr-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
 
     /* ========================================================================
-       6. FORMULÁRE, FLEXIBILNÉ PRESETY A VÝZVY TRÉNERA
+       7. FORMULÁRE, FLEXIBILNÉ PRESETY A VÝZVY TRÉNERA
        ======================================================================== */
     .pillar { margin-top: 12px; }
     .pillar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
@@ -221,7 +253,7 @@
     .phase-pill.active { border-color: var(--green); background: var(--green-soft); color: #34d399; font-weight: 700; }
 
     /* ========================================================================
-       7. INTERAKTÍVNE SVG GRAFY S RASTROM A TOOLTIPOM
+       8. INTERAKTÍVNE SVG GRAFY S RASTROM A TOOLTIPOM
        ======================================================================== */
     .chart-box {
       background: var(--surface-2); border: 1px solid var(--border);
@@ -281,8 +313,8 @@
          ====================================================================== -->
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SYNC • 04. 12. 2026 20:40</div>
-        <h1>Sub-3 Pulse <span style="font-size:12px;color:#34d399;font-weight:700">v7</span></h1>
+        <div class="eyebrow" id="dateLabel">SYNC • 04. 12. 2026 22:05</div>
+        <h1>Sub-3 Pulse <span style="font-size:12px;color:#34d399;font-weight:700">v7.1</span></h1>
       </div>
       <div class="top-actions">
         <div class="lang-switch" id="langSwitch">
@@ -317,7 +349,7 @@
     </div>
 
     <!-- ======================================================================
-         OBRAZOVKA 1: DNES (SEMAFOR, RANNÝ CHECK-IN, PMC FORMA, ENERGETICKÁ BILANCIA)
+         OBRAZOVKA 1: DNES (SEMAFOR, ADAPTÍVNY TRÉNINGOVÝ PLÁN, CHECK-IN, PMC, MAKRÁ)
          ====================================================================== -->
     <section class="view active" id="view-today">
       <!-- Karta 1.1: Semafor pripravenosti -->
@@ -357,7 +389,27 @@
         </div>
       </div>
 
-      <!-- Karta 1.2: Ranný 15s Check-in -->
+      <!-- NOVÁ KARTA 1.2: Adaptívny tréning na dnes & Výhľad (7 dní z Master_Plan) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-i18n="scheduleHeader">Tréning na dnes &amp; Plán (7 dní)</span>
+          <span class="badge-green" id="scheduleTierBadge">100 % Plán</span>
+        </div>
+        <div class="tier-switch" id="planTierSwitch">
+          <button class="tier-btn active" type="button" data-tier="auto">Auto</button>
+          <button class="tier-btn" type="button" data-tier="green">100 % Plán</button>
+          <button class="tier-btn" type="button" data-tier="amber">50 % Alt</button>
+          <button class="tier-btn" type="button" data-tier="red">Red Mode</button>
+        </div>
+        <div class="today-workout-box" id="todayWorkoutBox">
+          <div class="workout-day-tag" id="todayWorkoutHeader">Sobota 05.12. • Beh Z2 + Strides</div>
+          <div class="workout-main-text" id="todayWorkoutText">Beh Z2 65 min (~11,5 km, 5:40–5:55/km, &lt;139 bpm) + 4×20s rovinky</div>
+          <div class="workout-sub-meta" id="todayWorkoutMeta">Cieľ príjmu: ~2 650 kcal • Kliknutím hore prepneš 50 % alternatívu alebo Red Mode</div>
+        </div>
+        <div class="upcoming-list" id="upcomingScheduleList"></div>
+      </div>
+
+      <!-- Karta 1.3: Ranný 15s Check-in -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="checkinHeader">Ranný 15s Check-in</span>
@@ -395,7 +447,7 @@
         <div class="status-note" id="checkinNote" style="margin-top:4px"></div>
       </div>
 
-      <!-- Karta 1.3: Tréningová forma (PMC) -->
+      <!-- Karta 1.4: Tréningová forma (PMC) -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="pmcHeader">Tréningová forma (PMC)</span>
@@ -430,7 +482,7 @@
         <div class="advice-box" id="pmcVerdictBox"></div>
       </div>
 
-      <!-- Karta 1.4: Energetická bilancia & Makrá + Fueling Advisor -->
+      <!-- Karta 1.5: Energetická bilancia & Makrá + Fueling Advisor -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="energyHeader">Energetická bilancia &amp; Makrá</span>
@@ -457,7 +509,6 @@
          OBRAZOVKA 2: STRAVA (DYNAMICKÉ PRESETY Z SHEETS, GEMINI VISION, ZÁPIS)
          ====================================================================== -->
     <section class="view" id="view-nutrition">
-      <!-- Karta 2.1: Dynamické presety z Nutrition_Presets + volič gramáže -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="presetsHeader">Rýchle Presety (Nutrition_Presets)</span>
@@ -466,7 +517,6 @@
         <div class="cat-pills" id="presetCatPills"></div>
         <div class="preset-grid" id="presetGrid"></div>
 
-        <!-- Výsuvný volič gramáže -->
         <div class="gram-drawer" id="gramDrawer">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong id="drawerTitle" style="font-size:13px">Položka (g)</strong>
@@ -481,7 +531,6 @@
         <div class="status-note" id="presetStatusNote" style="margin-top:6px"></div>
       </div>
 
-      <!-- Karta 2.2: AI Odhad jedla (Gemini Vision) -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="aiHeader">AI Odhad jedla (Gemini Vision)</span>
@@ -497,7 +546,6 @@
         <div class="status-note" id="aiStatusNote"></div>
       </div>
 
-      <!-- Karta 2.3: Manuálny zápis / Úprava odhadnutého jedla -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="entryHeader">Zápis jedla (Upraviť &amp; Uložiť)</span>
@@ -517,7 +565,6 @@
         </div>
       </div>
 
-      <!-- Karta 2.4: Dnešné zapísané jedlá -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="loggedHeader">Dnešné zapísané jedlá</span>
@@ -531,7 +578,6 @@
          OBRAZOVKA 3: MARATÓN (RUNALYZE LAB, FÁZA PRÍPRAVY, 4 PILIERE, KALKULAČKY)
          ====================================================================== -->
     <section class="view" id="view-marathon">
-      <!-- NOVÁ KARTA 3.0: Runalyze Lab (Effective VO2max, Marathon Shape %, Prognóza VCM) -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="runalyzeHeader">Runalyze Lab • Prognóza VCM</span>
@@ -565,7 +611,6 @@
         <div id="rzRecentRunsList" style="margin-top:8px"></div>
       </div>
 
-      <!-- Karta 3.1: Hlavný cieľ & Aktuálna fáza tréningu VCM 2027 -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="goalHeader">Hlavný cieľ &amp; Fáza prípravy</span>
@@ -584,7 +629,6 @@
         <div class="advice-box" id="phaseFocusBox" style="margin-top:10px"></div>
       </div>
 
-      <!-- Karta 3.2: 4 piliere Sub-3:00 -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="pillarsHeader">4 piliere Sub-3:00 (Živé dáta)</span>
@@ -608,7 +652,6 @@
         </div>
       </div>
 
-      <!-- Karta 3.3: Kalkulátor maratónskeho tempa -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="calcHeader">Kalkulátor tempa (42,195 km)</span>
@@ -622,7 +665,6 @@
         </div>
       </div>
 
-      <!-- Karta 3.4: Gélová kalkulačka (SIS Beta Fuel 40 g) -->
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="gelHeader">Gélová kalkulačka (SIS Beta Fuel 40 g)</span>
@@ -715,6 +757,7 @@
         modeRecovery: 'Regenerácia',
         modeRace: 'Sub-3h Index',
         readinessHeader: 'Semafor pripravenosti',
+        scheduleHeader: 'Tréning na dnes & Plán (7 dní)',
         rhrLabel: 'Kľudový tep',
         sleepLabel: 'Spánok',
         sleepScorePrefix: 'Skóre',
@@ -779,6 +822,7 @@
         modeRecovery: 'Regeneration',
         modeRace: 'Sub-3h Index',
         readinessHeader: 'Bereitschafts-Ampel',
+        scheduleHeader: 'Training heute & Plan (7 Tage)',
         rhrLabel: 'Ruhepuls',
         sleepLabel: 'Schlaf',
         sleepScorePrefix: 'Score',
@@ -843,6 +887,7 @@
         modeRecovery: 'Recovery',
         modeRace: 'Sub-3h Index',
         readinessHeader: 'Readiness Traffic Light',
+        scheduleHeader: "Today's Workout & 7-Day Plan",
         rhrLabel: 'Resting HR',
         sleepLabel: 'Sleep',
         sleepScorePrefix: 'Sleep Score',
@@ -902,7 +947,7 @@
     };
 
     /* ========================================================================
-       C. DYNAMICKÉ PRESETY Z GOOGLE SHEETS (S FALLBACKOM + VOLIČOM GRAMÁŽE)
+       C. PREDVOLENÉ DÁTA (PRESETY + 7-DŇOVÝ ADAPTÍVNY PLÁN TRÉNINGOV)
        ======================================================================== */
     const DEFAULT_PRESETS = [
       { id: 'P01', category: 'Ráno / Káva', label: 'Office Espresso + Nöm (75 ml)', name: 'Office Großes Espresso (75 ml) + Nöm Lactofree mlieko 1,6 % (75 ml) + ranné suplementy', kcal: 68, protein: 5.5, carbs: 4.3, fat: 3.2 },
@@ -917,7 +962,18 @@
       { id: 'P12', category: 'Večer', label: 'Milbona Skyr Natur (160 g) + škorica', name: 'Milbona Skyr Natur (160 g) so škoricou a 100 % bio citrónovou šťavou (3 g) + 2 kapsuly magnézia', kcal: 103, protein: 17.6, carbs: 7.4, fat: 0.3 }
     ];
 
+    const DEFAULT_SCHEDULE = [
+      { block: 'Blok 1', week: 'Týždeň 2', date: '2026-12-05', dayName: 'Sobota', type: 'Beh Z2 + Strides', planGreen: 'Beh Z2 65 min (~11,5 km, 5:40–5:55/km, <139 bpm) + 4×20s rovinky', planAmber: 'Elite Suito Z2 Base 50 min (170–185 W, <136 bpm, 92 rpm)', planRed: 'Elite Suito Z1 Flush 30 min (130 W, <120 bpm) + 10 min mobilita', targetKcal: 2650 },
+      { block: 'Blok 1', week: 'Týždeň 2', date: '2026-12-06', dayName: 'Nedeľa', type: 'Long Run + Gut Training', planGreen: 'Long Run 20 km (5:35–5:50/km, <142 bpm, záver 4 km @ 4:45/km) + 2× SIS Beta Fuel (40 g)', planAmber: 'Skrátený Beh Z2 12 km (5:45–6:00/km, <138 bpm)', planRed: 'Úplný Rest Day + Reboots kompresné nohavice (30 min)', targetKcal: 3150 },
+      { block: 'Blok 1', week: 'Týždeň 3', date: '2026-12-07', dayName: 'Pondelok', type: 'Suito Z1 + Hokej (BA)', planGreen: 'Ráno Suito Z1 35 min (135 W) + Večer Hokej (~70 min, TSS ~95)', planAmber: 'Len Hokej večer (bez ranného trenažéra) alebo Suito Z1 40 min', planRed: 'Voľno + strečing lýtok a achilovky', targetKcal: 2950 },
+      { block: 'Blok 1', week: 'Týždeň 3', date: '2026-12-08', dayName: 'Utorok', type: 'Gym A (Nohy & Core)', planGreen: 'McFit Gym Tréning A (Leg Press 3×8, RDL 3×8, Lýtka v stoji 3×12, Pallof Press, RIR 3–4)', planAmber: 'Skrátený Gym A (2 série, bez lýtok pri tuhej achilovke) + 20 min Suito Z1', planRed: '8-min Garmin Recovery Yoga + Reboots', targetKcal: 2450 },
+      { block: 'Blok 1', week: 'Týždeň 3', date: '2026-12-09', dayName: 'Streda', type: 'Kvalita: Sub-T / VO2max', planGreen: '2 km rozklus + 4×8 min Sub-T (4:05–4:15/km, 162–170 bpm, P 2 min) + 2 km výklus (~12,5 km)', planAmber: 'Beh Z2 Base 55 min (~9,5 km, 5:45–6:00/km, <138 bpm)', planRed: 'Elite Suito Z2 Base 45 min (165–180 W, <135 bpm)', targetKcal: 2850 },
+      { block: 'Blok 1', week: 'Týždeň 3', date: '2026-12-10', dayName: 'Štvrtok', type: 'Regenerácia / Suito Z2', planGreen: 'Elite Suito Z2 Base 55 min (170–190 W, 128–138 bpm, 90+ rpm)', planAmber: 'Elite Suito Z1 Flush 35 min (130–145 W, <122 bpm)', planRed: 'Úplný Rest Day (spánok pred 22:30)', targetKcal: 2300 },
+      { block: 'Blok 1', week: 'Týždeň 3', date: '2026-12-11', dayName: 'Piatok', type: 'Beh Z2 + Gym B', planGreen: 'Beh Z2 50 min (~8,8 km, <139 bpm) + McFit Gym B (Bulharské drepy, Hip Thrust, Lýtka v sede)', planAmber: 'Len Beh Z2 45 min (~8 km, <138 bpm) bez posilňovne', planRed: 'Úplný Rest Day + Reboots (30 min)', targetKcal: 2600 }
+    ];
+
     let selectedPresetCategory = 'Všetko';
+    let selectedPlanTier = 'auto'; // 'auto' | 'green' | 'amber' | 'red'
     let drawerContext = null;
     let currentLang = localStorage.getItem('vcm_lang') || 'sk';
     if (!I18N[currentLang]) currentLang = 'sk';
@@ -972,7 +1028,7 @@
     }
 
     /* ========================================================================
-       D. PREDVOLENÝ STAV APLIKÁCIE (NAHRAĎUJE SA ŽIVÝMI DÁTAMI Z GOOGLE SHEETS)
+       D. PREDVOLENÝ STAV APLIKÁCIE
        ======================================================================== */
     const DEFAULT_TRENDS = [
       { date: '27.11.', hrv: 69, rhr: 51, weight: 80.3, acwr: 1.15 },
@@ -1009,6 +1065,7 @@
       checkinEnergy: 'Dobrá (4/5)',
       checkinLegs: 'OK (4/5)',
       checkinAchilles: '0/10 OK',
+      readinessScore: 88,
       runalyze: {
         effectiveVo2max: 48.8,
         targetVo2max: 55.5,
@@ -1022,6 +1079,7 @@
         recentRunVo2: []
       },
       presets: [...DEFAULT_PRESETS],
+      schedule: [...DEFAULT_SCHEDULE],
       trends: [...DEFAULT_TRENDS],
       meals: [],
       activities: [
@@ -1033,15 +1091,9 @@
     let currentMode = 'auto';
 
     /* ========================================================================
-       E. VÝPOČET VŠETKÝCH 3 HORNÝCH REŽIMOV Z REÁLNYCH DÁT
+       E. VÝPOČET SEMAFORA PRIPRAVENOSTI + ADAPTÍVNY TRÉNINGOVÝ PLÁN (7 DNÍ)
        ======================================================================== */
-    function renderModeCard() {
-      const badgeEl = document.getElementById('statusBadge');
-      const scoreEl = document.getElementById('scoreNum');
-      const titleEl = document.getElementById('readinessTitle');
-      const descEl = document.getElementById('readinessDesc');
-      const ringEl = document.getElementById('scoreRing');
-
+    function computeDailyReadinessScore() {
       const hrvRatio = liveState.hrv30d > 0 ? liveState.hrv / liveState.hrv30d : 1.0;
       const rhrDelta = +(liveState.rhr - liveState.rhr30d).toFixed(1);
       const achillesPain = liveState.checkinAchilles.startsWith('3+');
@@ -1049,20 +1101,35 @@
       const lowEnergy = liveState.checkinEnergy.startsWith('Nízka');
       const highEnergy = liveState.checkinEnergy.startsWith('Vysoká');
 
-      if (currentMode === 'auto') {
-        let score = 78;
-        if (hrvRatio >= 1.05) score += 8;
-        else if (hrvRatio < 0.90) score -= 12;
-        if (rhrDelta <= -1.5) score += 6;
-        else if (rhrDelta >= 3.0) score -= 12;
-        if (liveState.sleep >= 7.5) score += 4;
-        else if (liveState.sleep < 6.2) score -= 6;
-        if (highEnergy) score += 3;
-        if (lowEnergy) score -= 10;
-        if (achillesPain) score -= 18;
-        else if (legsTired) score -= 8;
-        score = Math.min(98, Math.max(42, Math.round(score)));
+      let score = 78;
+      if (hrvRatio >= 1.05) score += 8;
+      else if (hrvRatio < 0.90) score -= 12;
+      if (rhrDelta <= -1.5) score += 6;
+      else if (rhrDelta >= 3.0) score -= 12;
+      if (liveState.sleep >= 7.5) score += 4;
+      else if (liveState.sleep < 6.2) score -= 6;
+      if (highEnergy) score += 3;
+      if (lowEnergy) score -= 10;
+      if (achillesPain) score -= 18;
+      else if (legsTired) score -= 8;
+      return Math.min(98, Math.max(42, Math.round(score)));
+    }
 
+    function renderModeCard() {
+      const badgeEl = document.getElementById('statusBadge');
+      const scoreEl = document.getElementById('scoreNum');
+      const titleEl = document.getElementById('readinessTitle');
+      const descEl = document.getElementById('readinessDesc');
+      const ringEl = document.getElementById('scoreRing');
+
+      const rhrDelta = +(liveState.rhr - liveState.rhr30d).toFixed(1);
+      const achillesPain = liveState.checkinAchilles.startsWith('3+');
+      const legsTired = liveState.checkinLegs.startsWith('Unavené') || liveState.checkinLegs.startsWith('Ťažké');
+      const lowEnergy = liveState.checkinEnergy.startsWith('Nízka');
+      const score = computeDailyReadinessScore();
+      liveState.readinessScore = score;
+
+      if (currentMode === 'auto') {
         const isCaution = score < 70 || achillesPain || lowEnergy;
         badgeEl.className = isCaution ? 'badge-amber' : 'badge-green';
         badgeEl.textContent = achillesPain
@@ -1106,6 +1173,91 @@
         descEl.textContent = `Aktuálna kondícia CTL ${formatNum(liveState.ctl)} (cieľ 65+ v bloku 3) a váha ${formatNum(liveState.weight)} kg (zostáva ${formatNum(weightDiff)} kg do závodnej hmotnosti 77,0 kg).`;
       }
     }
+
+    function renderScheduleCard() {
+      const list = (Array.isArray(liveState.schedule) && liveState.schedule.length > 0) ? liveState.schedule : DEFAULT_SCHEDULE;
+      const score = liveState.readinessScore || computeDailyReadinessScore();
+      const achillesPain = liveState.checkinAchilles.startsWith('3+');
+      const legsTired = liveState.checkinLegs.startsWith('Unavené') || liveState.checkinLegs.startsWith('Ťažké');
+      const lowEnergy = liveState.checkinEnergy.startsWith('Nízka');
+
+      // Určenie efektívneho stupňa (green / amber / red)
+      let effectiveTier = selectedPlanTier;
+      if (effectiveTier === 'auto') {
+        if (achillesPain || score < 58) effectiveTier = 'red';
+        else if (legsTired || lowEnergy || score < 78) effectiveTier = 'amber';
+        else effectiveTier = 'green';
+      }
+
+      document.querySelectorAll('#planTierSwitch .tier-btn').forEach(btn => {
+        const t = btn.dataset.tier;
+        btn.classList.remove('active', 'amber', 'red');
+        if (t === selectedPlanTier) {
+          btn.classList.add('active');
+          if (t === 'amber') btn.classList.add('amber');
+          if (t === 'red') btn.classList.add('red');
+        }
+      });
+
+      const badgeEl = document.getElementById('scheduleTierBadge');
+      const boxEl = document.getElementById('todayWorkoutBox');
+      const headerEl = document.getElementById('todayWorkoutHeader');
+      const textEl = document.getElementById('todayWorkoutText');
+      const metaEl = document.getElementById('todayWorkoutMeta');
+
+      if (effectiveTier === 'green') {
+        badgeEl.className = 'badge-green';
+        badgeEl.textContent = '100 % Plán (Zelená)';
+        boxEl.style.borderLeftColor = '#10b981';
+        headerEl.style.color = '#34d399';
+      } else if (effectiveTier === 'amber') {
+        badgeEl.className = 'badge-amber';
+        badgeEl.textContent = '50 % Alternatíva';
+        boxEl.style.borderLeftColor = '#f59e0b';
+        headerEl.style.color = '#fbbf24';
+      } else {
+        badgeEl.className = 'badge-red';
+        badgeEl.textContent = 'Red Mode (Regenerácia)';
+        boxEl.style.borderLeftColor = '#ef4444';
+        headerEl.style.color = '#f87171';
+      }
+
+      const first = list[0];
+      if (first) {
+        const dParts = String(first.date).split('-');
+        const shortD = dParts.length === 3 ? `${dParts[2]}.${dParts[1]}.` : first.date;
+        headerEl.textContent = `${first.dayName} ${shortD} • ${first.type}`;
+        textEl.textContent = effectiveTier === 'green'
+          ? first.planGreen
+          : (effectiveTier === 'amber' ? (first.planAmber || first.planGreen) : (first.planRed || first.planAmber));
+        metaEl.textContent = `Cieľ stravy: ~${Number(first.targetKcal || 2500).toLocaleString('sk-SK')} kcal • ${selectedPlanTier === 'auto' ? 'Automaticky prispôsobené semaforu' : 'Manuálny náhľad režimu'}`;
+      }
+
+      const upcomingEl = document.getElementById('upcomingScheduleList');
+      if (upcomingEl) {
+        upcomingEl.innerHTML = list.slice(1, 7).map(item => {
+          const dp = String(item.date).split('-');
+          const sd = dp.length === 3 ? `${dp[2]}.${dp[1]}.` : item.date;
+          const desc = effectiveTier === 'green'
+            ? item.planGreen
+            : (effectiveTier === 'amber' ? (item.planAmber || item.planGreen) : (item.planRed || item.planAmber));
+          return `
+            <div class="upcoming-row">
+              <div class="upcoming-date">${item.dayName.slice(0, 2)} ${sd}</div>
+              <div class="upcoming-desc"><strong>${item.type}:</strong> ${desc}</div>
+              <div class="upcoming-kcal">${item.targetKcal} kcal</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    document.querySelectorAll('#planTierSwitch .tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPlanTier = btn.dataset.tier;
+        renderScheduleCard();
+      });
+    });
 
     /* ========================================================================
        F. VYKRESLENIE KARTY PMC
@@ -1602,6 +1754,7 @@
       document.getElementById('carbsBar').style.width = `${Math.min(100, Math.round((liveState.carbs / 340) * 100))}%`;
 
       renderModeCard();
+      renderScheduleCard();
       renderPmcCard();
       renderNutritionAdvice();
       renderPresets();
@@ -1983,7 +2136,7 @@
     });
 
     /* ========================================================================
-       O. SYNCHRONIZÁCIA S GOOGLE SHEETS (STALE-WHILE-REVALIDATE + v7.0)
+       O. SYNCHRONIZÁCIA S GOOGLE SHEETS (STALE-WHILE-REVALIDATE + v7.1)
        ======================================================================== */
     function applyLiveData(d, stampNow = false) {
       if (!d) return;
@@ -2027,6 +2180,10 @@
 
       if (Array.isArray(d.presets) && d.presets.length > 0) {
         liveState.presets = d.presets;
+      }
+
+      if (Array.isArray(d.schedule) && d.schedule.length > 0) {
+        liveState.schedule = d.schedule;
       }
 
       if (Array.isArray(d.trends) && d.trends.length >= 2) {
@@ -2080,7 +2237,7 @@
     const saveUrlBtn = document.getElementById('saveUrlBtn');
     const clearCredsBtn = document.getElementById('clearCredsBtn');
     const sourceText = document.getElementById('sourceText');
-    const LIVE_CACHE_KEY = 'vcm_live_cache_v7_0';
+    const LIVE_CACHE_KEY = 'vcm_live_cache_v7_1';
 
     async function fetchLiveData(url, key, forceSync = false) {
       if (!url || !key) return;
@@ -2093,7 +2250,7 @@
         if (data.error) throw new Error(data.error);
         localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(data));
         applyLiveData(data, true);
-        sourceText.textContent = 'Sheets v7 • Live';
+        sourceText.textContent = 'Sheets v7.1 • Live';
       } catch (e) {
         sourceText.textContent = 'Lokálne • Secure';
       }
@@ -2101,7 +2258,7 @@
 
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem(LIVE_CACHE_KEY) || localStorage.getItem('vcm_live_cache_v6_1');
+    const cachedJson = localStorage.getItem(LIVE_CACHE_KEY) || localStorage.getItem('vcm_live_cache_v7_0');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson), false); } catch (e) { renderAll(); }
     } else {
@@ -2138,7 +2295,7 @@
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
       localStorage.removeItem(LIVE_CACHE_KEY);
-      localStorage.removeItem('vcm_live_cache_v6_1');
+      localStorage.removeItem('vcm_live_cache_v7_0');
       localStorage.removeItem('vcm_last_sync_ts');
       urlInput.value = '';
       keyInput.value = '';
