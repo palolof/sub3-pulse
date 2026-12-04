@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forma-maraton-v3';
+const CACHE_NAME = 'sub3-pulse-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,13 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+
+  // API volania na Apps Script necachujeme v SW (rieši ich priamo appka + CacheService)
+  if (url.hostname.includes('script.google.com') || url.hostname.includes('googleusercontent.com')) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
