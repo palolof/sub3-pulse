@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sub3-pulse-v7-1';
+const CACHE_NAME = 'sub3-pulse-v7-4';
 const ASSETS = [
   './',
   './index.html',
