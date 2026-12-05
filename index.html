@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Sub-3 Pulse" />
   <meta name="theme-color" content="#0b0e11" />
   <link rel="manifest" href="manifest.json" />
-  <title>Sub-3 Pulse — VCM 2027 (v7.1)</title>
+  <title>Sub-3 Pulse — VCM 2027 (v7.4)</title>
   <style>
     /* ========================================================================
        1. FAREBNÉ PREMENNÉ A ZÁKLADNÝ RESET PRE IOS / PWA
@@ -313,8 +313,8 @@
          ====================================================================== -->
     <div class="top-bar">
       <div>
-        <div class="eyebrow" id="dateLabel">SYNC • 04. 12. 2026 22:05</div>
-        <h1>Sub-3 Pulse <span style="font-size:12px;color:#34d399;font-weight:700">v7.1</span></h1>
+        <div class="eyebrow" id="dateLabel">SYNC • 05. 12. 2026 21:15</div>
+        <h1>Sub-3 Pulse <span style="font-size:12px;color:#34d399;font-weight:700">v7.4</span></h1>
       </div>
       <div class="top-actions">
         <div class="lang-switch" id="langSwitch">
@@ -614,7 +614,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-title" data-i18n="goalHeader">Hlavný cieľ &amp; Fáza prípravy</span>
-          <span class="badge-green" id="daysLeftBadge">135 dní (~19,3 týž.)</span>
+          <span class="badge-green" id="daysLeftBadge">134 dní (~19,1 týž.)</span>
         </div>
         <div style="font-size:19px;font-weight:700">Vienna City Marathon (18. 4. 2027)</div>
         <div class="sub-muted" id="phaseSummaryText">Blok 1 • Týždeň 2 z 20 — Aeróbna báza &amp; Sub-T</div>
@@ -635,8 +635,8 @@
           <span class="badge-green">Garmin Live</span>
         </div>
         <div class="pillar">
-          <div class="pillar-head"><span>1. <span data-i18n="p1Label">Týždenný beh (Po–Ne)</span>: <strong id="weeklyRunKm">18,8 km</strong></span><span class="pillar-target" id="weeklyRunTarget">Cieľ: 50–58 km</span></div>
-          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:35%"></div></div>
+          <div class="pillar-head"><span>1. <span data-i18n="p1Label">Týždenný beh (Po–Ne)</span>: <strong id="weeklyRunKm">31,0 km</strong></span><span class="pillar-target" id="weeklyRunTarget">Cieľ: 50–58 km</span></div>
+          <div class="bar-track"><div class="bar-fill" id="weeklyRunBar" style="width:57%"></div></div>
         </div>
         <div class="pillar">
           <div class="pillar-head"><span>2. <span data-i18n="p2Label">Aeróbny decoupling (posl. dlhý/Z2)</span>: <strong id="liveDecouplingVal">3,8 %</strong></span><span class="pillar-target">Cieľ: &lt; 5,0 %</span></div>
@@ -1042,21 +1042,21 @@
     ];
 
     const liveState = {
-      date: '2026-12-04',
+      date: '2026-12-05',
       lastSyncedAt: localStorage.getItem('vcm_last_sync_ts') || formatSyncTimestamp(new Date()),
-      hrv: 66,
+      hrv: 76,
       hrv30d: 59.0,
-      rhr: 50,
-      rhr30d: 51.4,
+      rhr: 44,
+      rhr30d: 51.0,
       sleep: 7.7,
       sleepScore: 87,
-      weight: 80.4,
+      weight: 79.1,
       ctl: 46.6,
       atl: 49.4,
       tsb: -2.8,
       acwr: 1.06,
-      dayType: 'Rest Day (voľno / regenerácia)',
-      targetIntake: 2200,
+      dayType: 'Beh Z2 + Strides',
+      targetIntake: 2650,
       intake: 2438,
       totalBurn: 2400,
       protein: 157.3,
@@ -1066,16 +1066,18 @@
       checkinLegs: 'OK (4/5)',
       checkinAchilles: '0/10 OK',
       readinessScore: 88,
+      longestRun14d: 18.1,
       runalyze: {
-        effectiveVo2max: 48.8,
+        effectiveVo2max: 50.5,
         targetVo2max: 55.5,
         marathonShape: 32,
         weeklyAvgKm: 22.8,
         targetWeeklyKm: 80,
         weightedLongKm: 11.8,
-        top3Longs: [18.1, 8.8, 8.5],
-        optimalMarathon: '3:16:14',
-        prognosisMarathon: '3:45:27',
+        longestRun14d: 18.1,
+        top3Longs: [18.1, 12.2, 10.1],
+        optimalMarathon: '3:11:44',
+        prognosisMarathon: '3:40:12',
         recentRunVo2: []
       },
       presets: [...DEFAULT_PRESETS],
@@ -1083,8 +1085,9 @@
       trends: [...DEFAULT_TRENDS],
       meals: [],
       activities: [
-        { date: '2026-12-03 11:29:00', type: 'Run', name: 'Vienna - VCM_Z2_Base_50m', distance: 8.78, duration: 50.0, avgPace: '5:42', avgHr: 135, tss: 33, decoupling: 3.8, ef: 1.31 },
-        { date: '2026-12-02 11:23:00', type: 'Run', name: 'Vienna - VCM27 | 3×8min Sub-Trsh (4:15/km)', distance: 10.06, duration: 52.0, avgPace: '5:10', avgHr: 156, tss: 61, decoupling: 2.4, ef: 1.38 }
+        { date: '2026-12-05 11:00:00', type: 'Run', name: 'Vienna - VCM27_W2_Z2_65m_Strides', distance: 12.16, duration: 71.0, avgPace: '5:50', avgHr: 138, tss: 53, decoupling: 3.8, ef: 1.28 },
+        { date: '2026-12-03 11:29:00', type: 'Run', name: 'Vienna - VCM_Z2_Base_50m', distance: 8.78, duration: 50.0, avgPace: '5:42', avgHr: 135, tss: 33, decoupling: 3.8, ef: 1.37 },
+        { date: '2026-12-02 11:23:00', type: 'Run', name: 'Vienna - VCM27 | 3×8min Sub-Trsh (4:15/km)', distance: 10.06, duration: 52.0, avgPace: '5:10', avgHr: 151, tss: 61, decoupling: 2.4, ef: 1.28 }
       ]
     };
 
@@ -1181,7 +1184,6 @@
       const legsTired = liveState.checkinLegs.startsWith('Unavené') || liveState.checkinLegs.startsWith('Ťažké');
       const lowEnergy = liveState.checkinEnergy.startsWith('Nízka');
 
-      // Určenie efektívneho stupňa (green / amber / red)
       let effectiveTier = selectedPlanTier;
       if (effectiveTier === 'auto') {
         if (achillesPain || score < 58) effectiveTier = 'red';
@@ -1311,7 +1313,7 @@
       const rz = liveState.runalyze;
       if (!rz) return;
 
-      const vo2 = cleanNum(rz.effectiveVo2max, 48.8);
+      const vo2 = cleanNum(rz.effectiveVo2max, 50.5);
       const shape = cleanNum(rz.marathonShape, 32);
       const wkKm = cleanNum(rz.weeklyAvgKm, 22.8);
       const lrKm = cleanNum(rz.weightedLongKm, 11.8);
@@ -1413,7 +1415,10 @@
         ...runs,
         ...((liveState.runanalyze && Array.isArray(liveState.runanalyze.recentRunVo2)) ? liveState.runanalyze.recentRunVo2 : [])
       ].filter(r => String(r.date).slice(0, 10) >= cutoff14);
-      const longestKm = allKnownRuns.reduce((max, r) => Math.max(max, cleanNum(r.distance, 0)), 0);
+      const fallbackLongest = allKnownRuns.reduce((max, r) => Math.max(max, cleanNum(r.distance, 0)), 0);
+      const backendLongest = cleanNum(liveState.longestRun14d ?? (liveState.runanalyze && liveState.runanalyze.longestRun14d), 0);
+      const longestKm = backendLongest > 0 ? backendLongest : fallbackLongest;
+
       document.getElementById('liveLongRunVal').textContent = `${formatNum(longestKm)} km`;
       document.getElementById('longRunBar').style.width = `${Math.min(100, Math.round((longestKm / 20) * 100))}%`;
     }
@@ -2141,7 +2146,7 @@
     });
 
     /* ========================================================================
-       O. SYNCHRONIZÁCIA S GOOGLE SHEETS (STALE-WHILE-REVALIDATE + v7.1)
+       O. SYNCHRONIZÁCIA S GOOGLE SHEETS (STALE-WHILE-REVALIDATE + v7.4)
        ======================================================================== */
     function applyLiveData(d, stampNow = false) {
       if (!d) return;
@@ -2181,6 +2186,12 @@
 
       if (d.runalyze && typeof d.runalyze === 'object') {
         liveState.runalyze = d.runalyze;
+      }
+
+      if (d.longestRun14d != null) {
+        liveState.longestRun14d = cleanNum(d.longestRun14d, liveState.longestRun14d);
+      } else if (d.runalyze && d.runalyze.longestRun14d != null) {
+        liveState.longestRun14d = cleanNum(d.runalyze.longestRun14d, liveState.longestRun14d);
       }
 
       if (Array.isArray(d.presets) && d.presets.length > 0) {
@@ -2242,7 +2253,7 @@
     const saveUrlBtn = document.getElementById('saveUrlBtn');
     const clearCredsBtn = document.getElementById('clearCredsBtn');
     const sourceText = document.getElementById('sourceText');
-    const LIVE_CACHE_KEY = 'vcm_live_cache_v7_1';
+    const LIVE_CACHE_KEY = 'vcm_live_cache_v7_4';
 
     async function fetchLiveData(url, key, forceSync = false) {
       if (!url || !key) return;
@@ -2255,7 +2266,7 @@
         if (data.error) throw new Error(data.error);
         localStorage.setItem(LIVE_CACHE_KEY, JSON.stringify(data));
         applyLiveData(data, true);
-        sourceText.textContent = 'Sheets v7.1 • Live';
+        sourceText.textContent = 'Sheets v7.4 • Live';
       } catch (e) {
         sourceText.textContent = 'Lokálne • Secure';
       }
@@ -2263,7 +2274,7 @@
 
     const savedUrl = localStorage.getItem('vcm_sheet_url') || '';
     const savedKey = localStorage.getItem('vcm_api_key') || '';
-    const cachedJson = localStorage.getItem(LIVE_CACHE_KEY) || localStorage.getItem('vcm_live_cache_v7_0');
+    const cachedJson = localStorage.getItem(LIVE_CACHE_KEY) || localStorage.getItem('vcm_live_cache_v7_1') || localStorage.getItem('vcm_live_cache_v7_0');
     if (cachedJson) {
       try { applyLiveData(JSON.parse(cachedJson), false); } catch (e) { renderAll(); }
     } else {
@@ -2300,6 +2311,7 @@
       localStorage.removeItem('vcm_sheet_url');
       localStorage.removeItem('vcm_api_key');
       localStorage.removeItem(LIVE_CACHE_KEY);
+      localStorage.removeItem('vcm_live_cache_v7_1');
       localStorage.removeItem('vcm_live_cache_v7_0');
       localStorage.removeItem('vcm_last_sync_ts');
       urlInput.value = '';
