@@ -1408,7 +1408,12 @@
       document.getElementById('liveSubTStatus').textContent = hasQualityThisWeek ? 'Splnené ✅' : 'Plánované ⏳';
       document.getElementById('subTBar').style.width = hasQualityThisWeek ? '100%' : '30%';
 
-      const longestKm = runs.reduce((max, r) => Math.max(max, cleanNum(r.distance, 0)), 0);
+      const cutoff14 = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+      const allKnownRuns = [
+        ...runs,
+        ...((liveState.runanalyze && Array.isArray(liveState.runanalyze.recentRunVo2)) ? liveState.runanalyze.recentRunVo2 : [])
+      ].filter(r => String(r.date).slice(0, 10) >= cutoff14);
+      const longestKm = allKnownRuns.reduce((max, r) => Math.max(max, cleanNum(r.distance, 0)), 0);
       document.getElementById('liveLongRunVal').textContent = `${formatNum(longestKm)} km`;
       document.getElementById('longRunBar').style.width = `${Math.min(100, Math.round((longestKm / 20) * 100))}%`;
     }
